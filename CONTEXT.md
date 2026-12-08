@@ -56,14 +56,13 @@ Last updated: 2026-10-13. Read this at the start of each session; update it afte
 - Regenerate after template changes: node tools/build-section-catalog.js. It derives LT/EN defaults from local templates, excludes dynamic CMS collection slots, preserves moved unique-image IDs, and reserves IDs to avoid collisions with reused DOM slots.
 - Full live Supabase RLS/concurrent-rate-limit tests have not been performed by the agent; permission tests use mocked accounts. Do not claim a live database audit.
 
-## Current task: teacher photos and schedule table editing
+## Current task: original source image and content synchronization
 
-- User wants a photo next to every teacher biography, not only in the lower archive. All eight overview cards now include the teacher's source-section-associated photo and a short LT/EN biography; full biography pages show a larger photo next to the text.
-- Source mapping was verified by original Google Sites teacher-specific DOM sections in tools/source-cache/560966d1cb59.html, not face recognition. Photos: Agnė c2dc17af8920e2cd.jpg; Erika fdb08d299e39b977.jpg; Aurelija 9b1db75055d529e0.jpg; Justė a63ff9aa8dd68f36.jpg; Rita 28b711057adf5501.png; Aistė 6e71b2dec5235d0b.png; Indrė 3e0114e8e8c2897b.jpg; Vanesa 6ac035efa59c9763.jpg. All under assets/google-site/.
-- data/teachers.json contains photo, photoAlt and bilingual overview summaries. Hidden empty archive figures preserve existing sibling positions; only three additional activity photos remain in the lower archive. Portrait fields retain existing image override IDs.
-- User also wants BOTH schedule tables to have editable names and add/remove row and column controls. Default names are Rugsėjo 6 d. · 9:30 and Rugsėjo 13 d.; existing dates/content are not silently updated to a new year.
-- Structured table catalog fields use kind table with LT/EN name, headers and rows. data/section-tables.js normalizes and safely renders them. Legacy individual-cell overrides migrate through legacy field IDs. Admin supports row/column changes with minimum 1 and maximum 200 rows/12 columns. No new Supabase migration is needed beyond existing content_sections.
-- Completed and validated: all eight overview/full-biography photos, bilingual summaries, moved image override preservation, both structured schedule tables, keyboard focus after table operations, and persistent context instructions. Commit and push were explicitly requested; use current Git/hosting checks to confirm the latest revision.
+- Current task replaced fallback/default and remote first-party news images with local assets recovered from the original Google Sites source.
+- The 2026–2027 school-year greeting uses `assets/google-site/82c8d45fc528f7c1.png` instead of a live `lh3.googleusercontent.com` URL.
+- National celebration content uses `assets/google-site/b4fdb7ffaf7d46ab.png`; Saturday/class content uses `pages/apie-mus/vaikai.jpg`; archive and gallery fallbacks use original local class/teacher/community assets.
+- Verified source content remains in `tools/source-cache/manifest.json` and `tools/source-cache/validation.json`. The original import already contains the latest 2026–2027, 2026-09-13 and 2026-09-14 news content.
+- Validation: JavaScript syntax and 17 regression tests passed; changed local relative links were checked and no missing targets were reported.
 
 ## Validation and tools
 
