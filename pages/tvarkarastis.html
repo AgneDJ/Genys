@@ -1,13 +1,279 @@
 <!doctype html>
 <html lang="lt">
-<head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>Tvarkaraštis | SF Genys</title><link rel="stylesheet" href="article.css">
-  <style>
-    .schedule-intro{margin-bottom:34px}.schedule-section{margin-top:45px}.schedule-section h2{margin:0 0 14px}.schedule-table{width:100%;border-collapse:separate;border-spacing:0;overflow:hidden;border:1px solid #dbe5f5;border-radius:18px;background:#fff;box-shadow:0 10px 26px #31518112}.schedule-table th,.schedule-table td{padding:16px 18px;text-align:left;border-bottom:1px solid #e5ebf6}.schedule-table th{background:linear-gradient(90deg,#eaf3ff,#fff0e8);color:#244c9e;font-size:.68rem;letter-spacing:.1em}.schedule-table td{font-size:.91rem;line-height:1.5}.schedule-table tr:last-child td{border-bottom:0}.schedule-table td:first-child{width:31%;color:#e05d56;font-weight:700}.schedule-note{margin-top:18px;padding:18px 20px;border-radius:14px;background:#fff0d8;color:#5c5564;font-size:.92rem;line-height:1.6}.schedule-note b{color:#c05a45}@media(max-width:600px){.schedule-table th,.schedule-table td{padding:13px 11px}.schedule-table td:first-child{width:36%}}
-  </style>
-</head>
-<body><main class="page"><article class="article"><p class="eyebrow">2025–2026 MOKSLO METAI</p><h1>Tvarkaraštis</h1><p class="schedule-intro">Sveikiname visus su 2025–2026 mokslo metais! Lauksime jūsų San Francisko lituanistinėje mokykloje „Genys“, 19806 Wisteria St, Castro Valley, CA 94546.</p>
-  <section class="schedule-section"><p class="eyebrow">MOKINIAMS</p><h2>Mokyklos dienos planas</h2><table class="schedule-table"><caption>Rugsėjo 6 d. · 9:30</caption><thead><tr><th>Laikas</th><th>Veikla</th></tr></thead><tbody><tr><td>Rugsėjo 6 d. · 9:30</td><td>Mokslo metų pradžios šventė</td></tr><tr><td>10:00–13:30</td><td>Pamokos</td></tr><tr><td>10:00–11:30</td><td>Privalomas tėvų susirinkimas pirmąją mokslo metų dieną</td></tr></tbody></table><p class="schedule-note"><b>Svarbu:</b> pirmąją dieną tėvelių susirinkimas vyksta tuo pat metu, kai vaikai pradeda pamokas.</p></section>
-  <section class="schedule-section"><p class="eyebrow">ZUIKIŲ KLUBAS</p><h2>Mažųjų tvarkaraštis</h2><table class="schedule-table"><caption>Rugsėjo 13 d.</caption><thead><tr><th>Laikas / data</th><th>Veikla</th></tr></thead><tbody><tr><td>Rugsėjo 13 d.</td><td>Pirmasis „Zuikių“ klubo susitikimas</td></tr><tr><td>2 kartus per mėnesį</td><td>Susitikimai vyksta visus mokslo metus</td></tr><tr><td>9:30–12:00</td><td>Žaidybinės lietuviškos veiklos mažiesiems ir jų šeimoms</td></tr><tr><td>Po 12:00</td><td>Laisvas žaidimas mokyklos žaidimų aikštelėje su tėvelių priežiūra</td></tr></tbody></table><p class="schedule-note"><b>„Zuikių“ grupė (1–4 m. vaikams)</b> – smagi proga susipažinti su lietuvių kalba, dainomis, eilėraštukais ir tradicijomis. Čia svarbiausia draugystė, šypsenos ir pirmieji žingsneliai lietuviškoje aplinkoje.</p></section>
-  </article></main><script src="site-nav.js" defer></script><script src="../data/section-tables.js" defer></script><script src="../data/content-sections.js" defer></script></body></html>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Tvarkaraštis | SF Genys</title>
+    <link rel="stylesheet" href="article.css" />
+    <style>
+      .schedule-intro {
+        margin-bottom: 34px;
+      }
+      .schedule-section {
+        margin-top: 45px;
+      }
+      .schedule-section h2 {
+        margin: 0 0 14px;
+      }
+      .schedule-table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0;
+        overflow: hidden;
+        border: 1px solid #dbe5f5;
+        border-radius: 18px;
+        background: #fff;
+        box-shadow: 0 10px 26px #31518112;
+      }
+      .schedule-table th,
+      .schedule-table td {
+        padding: 16px 18px;
+        text-align: left;
+        border-bottom: 1px solid #e5ebf6;
+      }
+      .schedule-table th {
+        background: linear-gradient(90deg, #eaf3ff, #fff0e8);
+        color: #244c9e;
+        font-size: 0.68rem;
+        letter-spacing: 0.1em;
+      }
+      .schedule-table td {
+        font-size: 0.91rem;
+        line-height: 1.5;
+      }
+      .schedule-table tr:last-child td {
+        border-bottom: 0;
+      }
+      .schedule-table td:first-child {
+        width: 31%;
+        color: #e05d56;
+        font-weight: 700;
+      }
+      .schedule-note {
+        margin-top: 18px;
+        padding: 18px 20px;
+        border-radius: 14px;
+        background: #fff0d8;
+        color: #5c5564;
+        font-size: 0.92rem;
+        line-height: 1.6;
+      }
+      .schedule-note b {
+        color: #c05a45;
+      }
+      @media (max-width: 600px) {
+        .schedule-table th,
+        .schedule-table td {
+          padding: 13px 11px;
+        }
+        .schedule-table td:first-child {
+          width: 36%;
+        }
+      }
+      .schedule-frame {
+        overflow: hidden;
+        border: 1px solid #dbe5f5;
+        border-radius: 18px;
+        background: #fff;
+        box-shadow: 0 10px 26px #31518112;
+      }
+      .schedule-frame-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding: 13px 16px;
+        border-bottom: 1px solid #e5ebf6;
+        color: #61718c;
+        font-size: 0.72rem;
+      }
+      .schedule-frame-bar span {
+        font-weight: 700;
+        color: #1d3971;
+      }
+      .schedule-frame-bar i {
+        display: inline-block;
+        width: 8px;
+        height: 8px;
+        margin-right: 6px;
+        border-radius: 50%;
+        background: #3bc481;
+      }
+      .schedule-frame-bar a {
+        color: #245fc8;
+        text-decoration: none;
+        font-weight: 700;
+      }
+      .schedule-link-card {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 20px;
+        margin-top: 18px;
+        padding: 18px 20px;
+        border: 1px solid #dbe5f5;
+        border-radius: 16px;
+        background: linear-gradient(90deg, #eaf3ff, #fff4ea);
+      }
+      .schedule-link-card div {
+        display: grid;
+        gap: 4px;
+      }
+      .schedule-link-card b {
+        color: #244c9e;
+      }
+      .schedule-link-card span {
+        color: #61718c;
+        font-size: 0.76rem;
+      }
+      .schedule-link-card a {
+        flex: none;
+        padding: 12px 16px;
+        border-radius: 999px;
+        background: #245fc8;
+        color: #fff;
+        text-decoration: none;
+        font-size: 0.78rem;
+        font-weight: 700;
+      }
+      .schedule-link-card a:hover {
+        background: #163a6b;
+      }
+      @media (max-width: 600px) {
+        .schedule-link-card {
+          align-items: flex-start;
+          flex-direction: column;
+        }
+        .schedule-link-card a {
+          width: 100%;
+          text-align: center;
+        }
+      }
+      @media (max-width: 700px) {
+        .schedule-frame-bar {
+          align-items: flex-start;
+        }
+        .schedule-frame-bar a {
+          text-align: right;
+        }
+        .schedule-frame iframe {
+          height: 520px;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="page">
+      <article class="article">
+        <p class="eyebrow">2025–2026 MOKSLO METAI</p>
+        <h1>Tvarkaraštis</h1>
+        <p class="schedule-intro">
+          Sveikiname visus su 2025–2026 mokslo metais! Lauksime jūsų San
+          Francisko lituanistinėje mokykloje „Genys“, 19806 Wisteria St, Castro
+          Valley, CA 94546.
+        </p>
+        <section class="schedule-section">
+          <p class="eyebrow">MOKINIAMS</p>
+          <h2>Mokyklos dienos planas</h2>
+          <table class="schedule-table">
+            <caption>
+              Rugsėjo 6 d. · 9:30
+            </caption>
+            <thead>
+              <tr>
+                <th>Laikas</th>
+                <th>Veikla</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Rugsėjo 6 d. · 9:30</td>
+                <td>Mokslo metų pradžios šventė</td>
+              </tr>
+              <tr>
+                <td>10:00–13:30</td>
+                <td>Pamokos</td>
+              </tr>
+              <tr>
+                <td>10:00–11:30</td>
+                <td>Privalomas tėvų susirinkimas pirmąją mokslo metų dieną</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="schedule-note">
+            <b>Svarbu:</b> pirmąją dieną tėvelių susirinkimas vyksta tuo pat
+            metu, kai vaikai pradeda pamokas.
+          </p>
+        </section>
+        <section class="schedule-section">
+          <p class="eyebrow">ZUIKIŲ KLUBAS</p>
+          <h2>Mažųjų tvarkaraštis</h2>
+          <table class="schedule-table">
+            <caption>
+              Rugsėjo 13 d.
+            </caption>
+            <thead>
+              <tr>
+                <th>Laikas / data</th>
+                <th>Veikla</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Rugsėjo 13 d.</td>
+                <td>Pirmasis „Zuikių“ klubo susitikimas</td>
+              </tr>
+              <tr>
+                <td>2 kartus per mėnesį</td>
+                <td>Susitikimai vyksta visus mokslo metus</td>
+              </tr>
+              <tr>
+                <td>9:30–12:00</td>
+                <td>Žaidybinės lietuviškos veiklos mažiesiems ir jų šeimoms</td>
+              </tr>
+              <tr>
+                <td>Po 12:00</td>
+                <td>
+                  Laisvas žaidimas mokyklos žaidimų aikštelėje su tėvelių
+                  priežiūra
+                </td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="schedule-note">
+            <b>„Zuikių“ grupė (1–4 m. vaikams)</b> – smagi proga susipažinti su
+            lietuvių kalba, dainomis, eilėraštukais ir tradicijomis. Čia
+            svarbiausia draugystė, šypsenos ir pirmieji žingsneliai lietuviškoje
+            aplinkoje.
+          </p>
+        </section>
+        <section
+          class="schedule-section schedule-import"
+          aria-labelledby="external-schedule-heading"
+        >
+          <p class="eyebrow">TVARKARAŠČIAI</p>
+          <h2 id="external-schedule-heading">Atnaujinamas tvarkaraštis</h2>
+          <p>
+            Visų klasių, renginių ir savaitės tvarkaraščius rasite žemiau
+            pateiktame Google puslapyje.
+          </p>
+          <div class="schedule-link-card">
+            <div>
+              <b>Google tvarkaraščio puslapis</b>
+              <span>Atsidaro naujame lange</span>
+            </div>
+            <a
+              href="https://sites.google.com/d/1nYZoeWuxkjJ7uA5WjHtassLMUOTMXajO/p/1SfkRH2yYDk168e890Mm91pQ7iFkGTXu8/edit?pli=1&authuser=2"
+              target="_blank"
+              rel="noopener noreferrer"
+              >Atidaryti tvarkaraštį ↗</a
+            >
+          </div>
+        </section>
+      </article>
+    </main>
+    <script src="site-nav.js" defer></script>
+    <script src="../data/section-tables.js" defer></script>
+    <script src="../data/content-sections.js" defer></script>
+  </body>
+</html>

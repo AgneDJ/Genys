@@ -64,6 +64,13 @@ Last updated: 2026-10-13. Read this at the start of each session; update it afte
 - Verified source content remains in `tools/source-cache/manifest.json` and `tools/source-cache/validation.json`. The original import already contains the latest 2026–2027, 2026-09-13 and 2026-09-14 news content.
 - Validation: JavaScript syntax and 17 regression tests passed; changed local relative links were checked and no missing targets were reported.
 
+## Current task: external schedule page link
+
+- Added a responsive external schedule card to `pages/tvarkarastis.html`.
+- The card links to the provided Google Sites schedule document in a new tab.
+- Private Google Sites edit/iframe embedding was avoided because it can show a sign-in prompt to public visitors.
+- Validation: HTML diagnostics, JavaScript syntax and local diff checks passed.
+
 ## Validation and tools
 
 - JavaScript: node --check on changed scripts. Regression tests: node --test tests/content-access.test.js tests/content-pin.test.js tests/content-tables.test.js (17 checks).
