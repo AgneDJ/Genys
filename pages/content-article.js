@@ -13,7 +13,9 @@
   const article = (post, preview = false) => {
     const result = node('article', undefined, 'article');
     result.lang = lang;
-    const date = SiteContent.text(post, 'date_label', lang) || post.date || '';
+    const date = post.kind === 'news'
+      ? SiteContent.newsDate(post, lang)
+      : SiteContent.text(post, 'date_label', lang) || post.date || '';
     result.append(node('p', (post.kind === 'event' ? (lang === 'en' ? 'EVENTS' : 'RENGINIAI') : (lang === 'en' ? 'NEWS' : 'NAUJIENOS')) + (date ? ' · ' + date : ''), 'eyebrow'));
     result.append(node(target ? 'h1' : 'h2', SiteContent.text(post, 'title', lang)));
     const body = preview ? SiteContent.excerpt(post, lang) : SiteContent.text(post, 'body', lang) || SiteContent.text(post, 'summary', lang);

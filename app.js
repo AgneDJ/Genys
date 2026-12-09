@@ -15,7 +15,7 @@ const localData = {
       link: "articles/naujienos/mokslo-metu-pradzia-2026.html",
     },
     {
-      date: "2026–2027",
+      date: "2026–2027 mokslo metai",
       category: "BENDRUOMENĖ",
       title: "Sveikiname su 2026–2027 mokslo metais!",
       text: "Lauksime visų rugsėjo 12 d. San Francisko lituanistinėje mokykloje „Genys“.",
@@ -23,7 +23,7 @@ const localData = {
       image: "assets/google-site/82c8d45fc528f7c1.png",
     },
     {
-      date: "08.18",
+      date: "2026-08-18",
       category: "ŠVENTĖS",
       title: "Kartu minėsime Lietuvos valstybines šventes",
       text: "Mokykloje tradicijas pažįstame gyvai – per istorijas, dainas ir bendras veiklas.",
@@ -31,7 +31,7 @@ const localData = {
       image: "assets/google-site/b4fdb7ffaf7d46ab.png",
     },
     {
-      date: "08.11",
+      date: "2026-08-11",
       category: "KLASĖS",
       title: "Šeštadieniai, pilni lietuviškų atradimų",
       text: "Kalba, kūryba, žaidimas ir draugystė – kiekvienam amžiui pritaikyta programa.",
@@ -79,7 +79,7 @@ const englishData = {
       link: "articles/naujienos/mokslo-metu-pradzia-2026.html",
     },
     {
-      date: "2026–2027",
+      date: "2026–2027 school year",
       category: "COMMUNITY",
       title: "Welcome to the 2026–2027 school year!",
       text: "We look forward to welcoming everyone on September 12 at SF Genys.",
@@ -87,7 +87,7 @@ const englishData = {
       image: "assets/google-site/82c8d45fc528f7c1.png",
     },
     {
-      date: "08.18",
+      date: "2026-08-18",
       category: "CELEBRATIONS",
       title: "We will celebrate Lithuania’s national holidays together",
       text: "We discover traditions through stories, songs, and hands-on activities.",
@@ -95,7 +95,7 @@ const englishData = {
       image: "assets/google-site/b4fdb7ffaf7d46ab.png",
     },
     {
-      date: "08.11",
+      date: "2026-08-11",
       category: "CLASSES",
       title: "Saturdays full of Lithuanian discoveries",
       text: "Language, creativity, play, and friendship – a programme for every age.",
@@ -113,11 +113,13 @@ let database = localData;
 let cmsContent = null;
 function currentData(lang) {
   const fallback = lang === "en" ? englishData : database;
-  if (!cmsContent) return fallback;
-  const news = cmsContent.posts
-    .filter((post) => post.kind === "news")
-    .map(SiteContent.news)
-    .map((item) => (lang === "en" ? { ...item, ...item.en } : item));
+  const schoolNews = cmsContent
+    ? cmsContent.posts.filter((post) => post.kind === "news").map(SiteContent.news)
+    : fallback.news;
+  const facebookNews = Array.isArray(database.facebookNews) ? database.facebookNews : [];
+  const news = (window.SiteContent?.sortNews([...facebookNews, ...schoolNews]) ?? schoolNews)
+    .map((item) => (lang === "en" && item.en ? { ...item, ...item.en } : item));
+  if (!cmsContent) return { news, gallery: fallback.gallery };
   const gallery = cmsContent.photos
     .map((photo) => ({
       title: SiteContent.text(photo, "alt", lang),
@@ -152,10 +154,11 @@ function render(data) {
     if (n) {
       const card = node("article", undefined, "latest-card");
       const copy = node("div");
+      const date = window.SiteContent?.formatNewsDate(n.date, en ? "en" : "lt") ?? (n.date || "");
       copy.append(
         node(
           "p",
-          (en ? "LATEST NEWS" : "NAUJAUSIA NAUJIENA") + " · " + n.date,
+          (en ? "LATEST NEWS" : "NAUJAUSIA NAUJIENA") + (date ? " · " + date : ""),
           "eyebrow",
         ),
         node("h2", n.title),
@@ -221,14 +224,11 @@ function render(data) {
 }
 
 async function loadDatabase() {
-  try {
-    const response = await fetch("data/site-data.json");
-    if (!response.ok) throw Error();
-    database = await response.json();
-  } catch {
-    database = localData;
+  if (window.SiteContent) {
+    const [data, content] = await Promise.all([SiteContent.loadSiteData(), SiteContent.load()]);
+    if (Array.isArray(data?.news) && Array.isArray(data?.gallery)) database = data;
+    cmsContent = content;
   }
-  cmsContent = window.SiteContent ? await SiteContent.load() : null;
   render(currentData(document.documentElement.lang));
   document.dispatchEvent(new CustomEvent("sf-genys-content-ready"));
 }

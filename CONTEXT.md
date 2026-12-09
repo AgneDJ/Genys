@@ -75,13 +75,19 @@ Last updated: 2026-12-08 Pacific. Read this at the start of each session; update
 
 - This update applies to the source website, not the Google Sites copy.
 - The `facebook-news` block in `pages/naujienos.html` shows Lithuanian and English cards for the December 19 winter celebration and the Baltic Christmas Fair, linked to the verified public Facebook event and original post. The school Facebook page has its own link.
-- Cards are maintained in the site source; there is no automatic sync, remote Facebook embed, or copied student media. The existing news list, CMS section selectors and news archive remain unchanged.
+- The Facebook cards and the home-page news feature share the `facebookNews` array in `data/site-data.json`. The home page picks the newest update across CMS and curated news by publication date (not a future event date). Static Facebook cards are only the fallback when JS/data is unavailable. The school and historical news archive is still separate.
+- No automatic sync from Facebook, remote Facebook embed, or copied student media.
 - Validated the card layout at 1365 and 390 pixels, the language switch, navigation targets, no Facebook requests before clicks, and all 17 existing tests.
 - Check the GitHub commit and the public Naujienos page independently to confirm publication.
 
+## News date formatting
+
+- News cards, the dynamic archive, article dates, and the home news feature format structured dates in Lithuanian and English using UTC to avoid a calendar-day shift.
+- Use ISO dates in site data and the CMS Date field. Without a precise date, keep a month label or school-year range. Event date labels and archived source prose are unchanged.
+
 ## Validation and tools
 
-- JavaScript: node --check on changed scripts. Regression tests: node --test tests/content-access.test.js tests/content-pin.test.js tests/content-tables.test.js (17 checks).
+- JavaScript: node --check on changed scripts. Regression tests: node --test tests/*.test.js (21 checks).
 - Use headless Playwright/Edge for desktop and mobile interaction checks. Playwright available in Codex Node dependencies; Edge executable C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe. Mock external accounts/content for editing tests; never send real invitations or attendance.
 - exports: tools/build-google-sites.ps1 requires PowerShell 7, not old Windows PowerShell. Then node tools/validate-google-sites.js. Admin is excluded from Google Sites exports.
 - Static export renderer inlines local JS/CSS/images; content root expressions using document.currentScript.src are rewritten. Public dynamic defaults remain static fallbacks in offline exports.

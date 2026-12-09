@@ -2,9 +2,11 @@
   const list = document.querySelector('[data-news-list]');
   if (!list) return;
   const root = new URL('../', document.currentScript.src).href;
+  const facebookList = document.querySelector('[data-facebook-news-list]');
   const archive = document.querySelector('[data-news-archive]');
   let language = 'lt';
   let news = [];
+  let facebookNews = null;
   let loaded = false;
   try { if (localStorage.getItem('sf-genys-language') === 'en') language = 'en'; } catch {}
   const element = (tag, text, className) => {
@@ -20,13 +22,13 @@
       return ['http:', 'https:', 'file:'].includes(url.protocol) ? url.href : null;
     } catch { return null; }
   };
-  const card = (source, index) => {
+  const card = (source, index, facebook = false) => {
     const translated = language === 'en' && source.en && typeof source.en === 'object' && !Array.isArray(source.en);
     const item = translated ? { ...source, ...source.en } : source;
     const article = element('article', undefined, 'local-news-card');
     article.lang = translated ? 'en' : 'lt';
-    const content = item.image ? element('div') : article;
     const imageURL = safeURL(item.image);
+    const content = imageURL ? element('div') : article;
     if (imageURL) {
       article.classList.add('featured-local-news');
       const image = element('img');
@@ -36,11 +38,18 @@
       article.append(image);
     }
     const meta = element('p', undefined, 'news-meta');
-    meta.append(element('span', item.date || ''), element('b', item.category || ''));
+    const date = window.SiteContent?.formatNewsDate(item.date, language) ?? (item.date || '');
+    const dateNode = element(facebook && /^\d{4}-\d{2}(?:-\d{2})?$/.test(item.date) ? 'time' : 'span', date);
+    if (dateNode.tagName === 'TIME') dateNode.dateTime = item.date;
+    meta.append(dateNode, element('b', item.category || ''));
     content.append(meta, element('h3', item.title), element('p', item.text || ''));
     const linkURL = safeURL(item.link);
     if (linkURL) {
-      const link = element('a', language === 'en' ? 'Read more →' : 'Skaityti daugiau →');
+      const label = facebook
+        ? (language === 'en' ? 'View on Facebook ↗' : 'Skaityti „Facebook“ ↗')
+        : (language === 'en' ? 'Read more →' : 'Skaityti daugiau →');
+      const link = element('a', label);
+      if (facebook) link.setAttribute('aria-label', label + ' ' + item.title);
       link.lang = language;
       link.href = linkURL;
       content.append(link);
@@ -51,27 +60,26 @@
   const render = () => {
     if (!loaded) return;
     const visible = archive ? news.slice(4) : news.slice(0, 4);
-    list.replaceChildren(...visible.map(card));
+    list.replaceChildren(...visible.map((item, index) => card(item, index)));
+    if (facebookList && facebookNews) {
+      facebookList.replaceChildren(...facebookNews.map((item, index) => card(item, index, true)));
+    }
     if (archive) archive.hidden = visible.length === 0;
   };
   document.addEventListener('sf-genys-language-change', event => {
     language = event.detail.language === 'en' ? 'en' : 'lt';
     render();
   });
-  // The local JSON remains the fallback when the content service is unavailable.
+  // Curated Facebook posts come from the same site data as the home page.
   (async () => {
-    const content = window.SiteContent ? await SiteContent.load() : null;
-    if (content) {
-      news = content.posts.filter(post => post.kind === 'news').map(SiteContent.news);
-      loaded = true; render(); return;
-    }
-    try {
-      const response = await fetch('../data/site-data.json');
-      if (!response.ok) throw new Error('News unavailable');
-      const data = await response.json();
-      if (!Array.isArray(data.news)) return;
-      news = data.news.filter(item => item && typeof item.title === 'string' && item.title.trim());
-      loaded = true; render();
-    } catch { /* Keep static news and the historical archive available offline. */ }
+    if (!window.SiteContent) return;
+    const [content, data] = await Promise.all([SiteContent.load(), SiteContent.loadSiteData()]);
+    if (!content && !Array.isArray(data?.news)) return;
+    news = content
+      ? content.posts.filter(post => post.kind === 'news').map(SiteContent.news)
+      : data.news.filter(item => item && typeof item.title === 'string' && item.title.trim());
+    facebookNews = Array.isArray(data?.facebookNews) ? SiteContent.sortNews(data.facebookNews) : null;
+    loaded = true;
+    render();
   })();
 })();

@@ -1,6 +1,13 @@
 (() => {
   const root = new URL('../', document.currentScript.src).href;
-  let request;
+  let request, siteDataRequest;
+  const loadSiteData = () => siteDataRequest ||= (async () => {
+    try {
+      const response = await fetch(new URL('data/site-data.json', root));
+      if (response.ok) return await response.json();
+    } catch { /* Static markup remains available when the JSON cannot be loaded. */ }
+    return null;
+  })();
   const imageURL = value => {
     try {
       if (typeof value !== 'string' || !value.trim()) return null;
@@ -35,6 +42,21 @@
     } catch { return null; }
   })();
   const text = (item, key, lang) => String(item[key + '_' + lang] || item[key + '_lt'] || '');
+  const formatNewsDate = (value, lang) => {
+    const label = typeof value === 'string' ? value.trim() : '';
+    if (!/^\d{4}-\d{2}(?:-\d{2})?$/.test(label)) return label;
+    const hasDay = label.length === 10;
+    const date = new Date((hasDay ? label : label + '-01') + 'T00:00:00Z');
+    if (Number.isNaN(date.getTime()) || date.toISOString().slice(0, label.length) !== label) return label;
+    return date.toLocaleDateString(lang === 'en' ? 'en-US' : 'lt-LT', {
+      timeZone: 'UTC',
+      year: 'numeric',
+      month: 'long',
+      ...(hasDay ? { day: 'numeric' } : {})
+    });
+  };
+  // News dates use the calendar date when available. Keep school-year labels for undated items.
+  const newsDate = (post, lang) => formatNewsDate(post.date || text(post, 'date_label', lang), lang);
   const excerpt = (post, lang, limit = 220) => {
     const value = (text(post, 'summary', lang).trim() || text(post, 'body', lang)).replace(/\s+/g, ' ').trim();
     if (value.length <= limit) return value;
@@ -42,12 +64,18 @@
     const boundary = shortened.lastIndexOf(' ');
     return (boundary > limit * 0.6 ? shortened.slice(0, boundary) : shortened).trimEnd() + '…';
   };
+  const publicationDate = item => {
+    const value = item.publishedDate || item.date;
+    return typeof value === 'string' && /^\d{4}-\d{2}(?:-\d{2})?$/.test(value) ? value : '';
+  };
+  const sortNews = items => items.filter(item => item && typeof item.title === 'string' && item.title.trim())
+    .sort((a, b) => publicationDate(b).localeCompare(publicationDate(a)));
   const postLink = post => new URL('pages/straipsnis.html?slug=' + encodeURIComponent(post.slug), root).href;
   const news = post => ({
-    date: post.date_label_lt || post.date || '', category: 'BENDRUOMENĖ',
+    date: newsDate(post, 'lt'), publishedDate: post.date, category: 'BENDRUOMENĖ',
     title: text(post, 'title', 'lt'), text: excerpt(post, 'lt'), link: postLink(post),
     image: imageURL(post.photos?.[0]?.url),
-    en: { date: post.date_label_en || post.date || '', category: 'COMMUNITY', title: text(post, 'title', 'en'), text: excerpt(post, 'en') }
+    en: { date: newsDate(post, 'en'), category: 'COMMUNITY', title: text(post, 'title', 'en'), text: excerpt(post, 'en') }
   });
-  window.SiteContent = { load, imageURL, text, excerpt, postLink, news, root };
+  window.SiteContent = { load, loadSiteData, sortNews, imageURL, text, excerpt, postLink, news, formatNewsDate, newsDate, root };
 })();

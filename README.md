@@ -28,7 +28,7 @@ Open [index.html](index.html) in a browser, or serve this folder with any static
 - Lithuanian and English home-page language switch
 - Registration and calendar embeds
 - Contact page with address, map links, Google Street View, and a chat-style contact interface
-- Naujienos page with school news, a news archive, and selected public Facebook updates. To refresh the Facebook cards, edit the `facebook-news` block in `pages/naujienos.html` with short Lithuanian and English summaries and direct links to the original posts. The page does not load a Facebook widget.
+- Naujienos page with school news, a news archive, and selected public Facebook updates. Add selected public posts to `facebookNews` in `data/site-data.json`, newest first, with LT/EN summaries, original links, the display `date`, and a separate `publishedDate` if the post and the event dates differ. The homepage picks the latest item across school and curated news. The site does not import automatically from Facebook or load its widget.
 
 ## Notes
 
