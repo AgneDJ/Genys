@@ -23528,309 +23528,961 @@ window.SectionCatalog = [
   {
     "page": "pages/tvarkarastis.html",
     "title_lt": "Tvarkaraštis",
-    "title_en": "Tvarkaraštis",
+    "title_en": "Schedule",
     "fields": [
       {
-        "selector": "main > article:nth-of-type(1) > p:nth-of-type(1)",
+        "selector": "main > article:nth-of-type(1) > div:nth-of-type(1) > header:nth-of-type(1) > p:nth-of-type(1)",
         "textIndex": 0,
         "kind": "text",
-        "lt": "2025–2026 MOKSLO METAI",
-        "group_lt": "Tvarkaraštis",
-        "label_lt": "2025–2026 MOKSLO METAI",
-        "id": "f11d907584123",
-        "en": "2025–2026 MOKSLO METAI",
-        "label_en": "2025–2026 MOKSLO METAI",
-        "group_en": "Tvarkaraštis",
+        "lt": "ŠEŠTADIENINĖ MOKYKLA",
+        "group_lt": "Pamokų tvarkaraštis",
+        "label_lt": "ŠEŠTADIENINĖ MOKYKLA",
+        "id": "f1dccee5d9393",
+        "en": "SATURDAY SCHOOL",
+        "label_en": "SATURDAY SCHOOL",
+        "group_en": "Class schedules",
         "alt_en": ""
       },
       {
-        "selector": "main > article:nth-of-type(1) > h1:nth-of-type(1)",
+        "selector": "main > article:nth-of-type(1) > div:nth-of-type(1) > header:nth-of-type(1) > h1:nth-of-type(1)",
         "textIndex": 0,
         "kind": "text",
-        "lt": "Tvarkaraštis",
-        "group_lt": "Tvarkaraštis",
-        "label_lt": "Tvarkaraštis",
-        "id": "f73fa2b97a776",
-        "en": "Tvarkaraštis",
-        "label_en": "Tvarkaraštis",
-        "group_en": "Tvarkaraštis",
+        "lt": "Pamokų tvarkaraštis",
+        "group_lt": "Pamokų tvarkaraštis",
+        "label_lt": "Pamokų tvarkaraštis",
+        "id": "f3125e0788abe",
+        "en": "Class schedules",
+        "label_en": "Class schedules",
+        "group_en": "Class schedules",
         "alt_en": ""
       },
       {
-        "selector": "main > article:nth-of-type(1) > p:nth-of-type(2)",
+        "selector": "main > article:nth-of-type(1) > div:nth-of-type(1) > header:nth-of-type(1) > p:nth-of-type(2)",
         "textIndex": 0,
         "kind": "text",
-        "lt": "Sveikiname visus su 2025–2026 mokslo metais! Lauksime jūsų San Francisko lituanistinėje mokykloje „Genys“, 19806 Wisteria St, Castro Valley, CA 94546.",
-        "group_lt": "Tvarkaraštis",
-        "label_lt": "Sveikiname visus su 2025–2026 mokslo metais! Lauksime jūsų San Francisko lituanistinėje mokykloje „G",
-        "id": "f17a4f358362e",
-        "en": "Sveikiname visus su 2025–2026 mokslo metais! Lauksime jūsų San Francisko lituanistinėje mokykloje „Genys“, 19806 Wisteria St, Castro Valley, CA 94546.",
-        "label_en": "Sveikiname visus su 2025–2026 mokslo metais! Lauksime jūsų San Francisko lituanistinėje mokykloje „G",
-        "group_en": "Tvarkaraštis",
+        "lt": "Pasirinkite klasę ir peržiūrėkite šeštadienio pamokų tvarkaraštį. Pamokų laikas ir veiklos gali keistis.",
+        "group_lt": "Pamokų tvarkaraštis",
+        "label_lt": "Pasirinkite klasę ir peržiūrėkite šeštadienio pamokų tvarkaraštį. Pamokų laikas ir veiklos gali keis",
+        "id": "f79b2f1aec9c2",
+        "en": "Choose a class to see its Saturday schedule. Times and activities may change.",
+        "label_en": "Choose a class to see its Saturday schedule. Times and activities may change.",
+        "group_en": "Class schedules",
         "alt_en": ""
       },
       {
-        "selector": "main > article:nth-of-type(1) > section:nth-of-type(1) > p:nth-of-type(1)",
+        "selector": "main > article:nth-of-type(1) > div:nth-of-type(1) > header:nth-of-type(1) > a:nth-of-type(1)",
         "textIndex": 0,
         "kind": "text",
-        "lt": "MOKINIAMS",
-        "group_lt": "Mokyklos dienos planas",
-        "label_lt": "MOKINIAMS",
-        "id": "f5dbf8b05ba9d",
-        "en": "MOKINIAMS",
-        "label_en": "MOKINIAMS",
-        "group_en": "Mokyklos dienos planas",
+        "lt": "Mokyklos kalendorius →",
+        "group_lt": "Pamokų tvarkaraštis",
+        "label_lt": "Mokyklos kalendorius →",
+        "id": "f0ced5567d46b",
+        "en": "School calendar →",
+        "label_en": "School calendar →",
+        "group_en": "Class schedules",
         "alt_en": ""
       },
       {
-        "selector": "main > article:nth-of-type(1) > section:nth-of-type(1) > h2:nth-of-type(1)",
-        "textIndex": 0,
-        "kind": "text",
-        "lt": "Mokyklos dienos planas",
-        "group_lt": "Mokyklos dienos planas",
-        "label_lt": "Mokyklos dienos planas",
-        "id": "fa48f4d3a0b12",
-        "en": "Mokyklos dienos planas",
-        "label_en": "Mokyklos dienos planas",
-        "group_en": "Mokyklos dienos planas",
+        "selector": "main > article:nth-of-type(1) > div:nth-of-type(1) > header:nth-of-type(1) > a:nth-of-type(1)",
+        "kind": "link",
+        "url": "pages/kalendorius.html",
+        "label_lt": "Mokyklos kalendorius →",
+        "group_lt": "Pamokų tvarkaraštis",
+        "id": "f0e4b3f4ba9df",
+        "en": "",
+        "label_en": "School calendar →",
+        "group_en": "Class schedules",
         "alt_en": ""
       },
       {
-        "selector": "main > article:nth-of-type(1) > section:nth-of-type(1) > table:nth-of-type(1)",
+        "selector": "main > article:nth-of-type(1) > div:nth-of-type(1) > section:nth-of-type(1) > h2:nth-of-type(1)",
+        "textIndex": 0,
+        "kind": "text",
+        "lt": "Tvarkaraščiai pagal klases",
+        "group_lt": "Tvarkaraščiai pagal klases",
+        "label_lt": "Tvarkaraščiai pagal klases",
+        "id": "f7c0d45ef50b1",
+        "en": "Schedules by class",
+        "label_en": "Schedules by class",
+        "group_en": "Schedules by class",
+        "alt_en": ""
+      },
+      {
+        "selector": "main > article:nth-of-type(1) > div:nth-of-type(1) > section:nth-of-type(1) > details:nth-of-type(1) > summary:nth-of-type(1)",
+        "textIndex": 0,
+        "kind": "text",
+        "lt": "Darželis",
+        "group_lt": "Tvarkaraščiai pagal klases",
+        "label_lt": "Darželis",
+        "id": "f42fe6b4d5f59",
+        "en": "Kindergarten",
+        "label_en": "Kindergarten",
+        "group_en": "Schedules by class",
+        "alt_en": ""
+      },
+      {
+        "selector": "main > article:nth-of-type(1) > div:nth-of-type(1) > section:nth-of-type(1) > details:nth-of-type(1) > table:nth-of-type(1)",
         "kind": "table",
-        "lt": "Rugsėjo 6 d. · 9:30",
-        "label_lt": "Rugsėjo 6 d. · 9:30",
-        "group_lt": "Rugsėjo 6 d. · 9:30",
+        "lt": "Darželis: šeštadienio tvarkaraštis",
+        "label_lt": "Darželis: šeštadienio tvarkaraštis",
+        "group_lt": "Darželis: šeštadienio tvarkaraštis",
         "headers": [
           {
             "lt": "Laikas",
-            "en": "Laikas"
+            "en": "Time"
           },
           {
             "lt": "Veikla",
-            "en": "Veikla"
+            "en": "Activity"
           }
         ],
         "rows": [
           [
             {
-              "lt": "Rugsėjo 6 d. · 9:30",
-              "en": "Rugsėjo 6 d. · 9:30"
+              "lt": "9:30–9:45",
+              "en": "9:30–9:45"
             },
             {
-              "lt": "Mokslo metų pradžios šventė",
-              "en": "Mokslo metų pradžios šventė"
+              "lt": "Bendra dienos pradžia: himnas ir pranešimai",
+              "en": "School-wide opening: anthem and announcements"
             }
           ],
           [
             {
-              "lt": "10:00–13:30",
-              "en": "10:00–13:30"
+              "lt": "9:45–10:00",
+              "en": "9:45–10:00"
             },
             {
-              "lt": "Pamokos",
-              "en": "Pamokos"
+              "lt": "Bendras darželio ir pirmokų ryto ratelis",
+              "en": "Shared morning circle with kindergarten and Grade 1"
             }
           ],
           [
             {
-              "lt": "10:00–11:30",
-              "en": "10:00–11:30"
+              "lt": "10:00–10:45",
+              "en": "10:00–10:45"
             },
             {
-              "lt": "Privalomas tėvų susirinkimas pirmąją mokslo metų dieną",
-              "en": "Privalomas tėvų susirinkimas pirmąją mokslo metų dieną"
+              "lt": "Muzika ir šokiai (kartais iki 10:30)",
+              "en": "Music and dance (sometimes ending at 10:30)"
+            }
+          ],
+          [
+            {
+              "lt": "10:45–11:00",
+              "en": "10:45–11:00"
+            },
+            {
+              "lt": "Pertrauka lauke",
+              "en": "Outdoor break"
+            }
+          ],
+          [
+            {
+              "lt": "11:00–12:00",
+              "en": "11:00–12:00"
+            },
+            {
+              "lt": "Raidės, knygelės ir pratybos",
+              "en": "Letters, books, and workbook activities"
+            }
+          ],
+          [
+            {
+              "lt": "12:00–12:30",
+              "en": "12:00–12:30"
+            },
+            {
+              "lt": "Pietūs",
+              "en": "Lunch"
+            }
+          ],
+          [
+            {
+              "lt": "12:30–13:15",
+              "en": "12:30–13:15"
+            },
+            {
+              "lt": "Kūrybinė arba bendra klasių veikla",
+              "en": "Creative or shared class activity"
+            }
+          ],
+          [
+            {
+              "lt": "13:15–13:30",
+              "en": "13:15–13:30"
+            },
+            {
+              "lt": "Atsisveikinimas ir tvarkymasis",
+              "en": "Goodbyes and cleanup"
             }
           ]
         ],
-        "id": "f7fd042d33a77",
-        "en": "Rugsėjo 6 d. · 9:30",
-        "label_en": "Rugsėjo 6 d. · 9:30",
-        "group_en": "Rugsėjo 6 d. · 9:30",
+        "id": "fb8ada7e7266f",
+        "en": "Kindergarten: Saturday schedule",
+        "label_en": "Kindergarten: Saturday schedule",
+        "group_en": "Kindergarten: Saturday schedule",
         "alt_en": "",
         "legacy_headers": [
-          "f06fcc6d16f25",
-          "f830e7e0c70f2"
+          null,
+          null
         ],
         "legacy_rows": [
           [
-            "f8c9995bbd5b5",
-            "f114034052ce7"
+            null,
+            null
           ],
           [
-            "fe2e0eea300b4",
-            "fd17be0f81df9"
+            null,
+            null
           ],
           [
-            "f07af4cd328fe",
-            "fb8603941513c"
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
           ]
         ],
-        "legacy_title": "f8c9995bbd5b5"
+        "legacy_title": null
       },
       {
-        "selector": "main > article:nth-of-type(1) > section:nth-of-type(1) > p:nth-of-type(2)",
-        "textIndex": 1,
-        "kind": "text",
-        "lt": "pirmąją dieną tėvelių susirinkimas vyksta tuo pat metu, kai vaikai pradeda pamokas.",
-        "group_lt": "Mokyklos dienos planas",
-        "label_lt": "pirmąją dieną tėvelių susirinkimas vyksta tuo pat metu, kai vaikai pradeda pamokas.",
-        "id": "f82a1a8dd9fb0",
-        "en": "pirmąją dieną tėvelių susirinkimas vyksta tuo pat metu, kai vaikai pradeda pamokas.",
-        "label_en": "pirmąją dieną tėvelių susirinkimas vyksta tuo pat metu, kai vaikai pradeda pamokas.",
-        "group_en": "Mokyklos dienos planas",
-        "alt_en": ""
-      },
-      {
-        "selector": "main > article:nth-of-type(1) > section:nth-of-type(1) > p:nth-of-type(2) > b:nth-of-type(1)",
+        "selector": "main > article:nth-of-type(1) > div:nth-of-type(1) > section:nth-of-type(1) > details:nth-of-type(2) > summary:nth-of-type(1)",
         "textIndex": 0,
         "kind": "text",
-        "lt": "Svarbu:",
-        "group_lt": "Mokyklos dienos planas",
-        "label_lt": "Svarbu:",
-        "id": "f6b6437f69610",
-        "en": "Svarbu:",
-        "label_en": "Svarbu:",
-        "group_en": "Mokyklos dienos planas",
+        "lt": "1 klasė",
+        "group_lt": "Tvarkaraščiai pagal klases",
+        "label_lt": "1 klasė",
+        "id": "f9f9df21f98cc",
+        "en": "Grade 1",
+        "label_en": "Grade 1",
+        "group_en": "Schedules by class",
         "alt_en": ""
       },
       {
-        "selector": "main > article:nth-of-type(1) > section:nth-of-type(2) > p:nth-of-type(1)",
-        "textIndex": 0,
-        "kind": "text",
-        "lt": "ZUIKIŲ KLUBAS",
-        "group_lt": "Mažųjų tvarkaraštis",
-        "label_lt": "ZUIKIŲ KLUBAS",
-        "id": "fe0239f944e3d",
-        "en": "ZUIKIŲ KLUBAS",
-        "label_en": "ZUIKIŲ KLUBAS",
-        "group_en": "Mažųjų tvarkaraštis",
-        "alt_en": ""
-      },
-      {
-        "selector": "main > article:nth-of-type(1) > section:nth-of-type(2) > h2:nth-of-type(1)",
-        "textIndex": 0,
-        "kind": "text",
-        "lt": "Mažųjų tvarkaraštis",
-        "group_lt": "Mažųjų tvarkaraštis",
-        "label_lt": "Mažųjų tvarkaraštis",
-        "id": "ffab6a595d0fa",
-        "en": "Mažųjų tvarkaraštis",
-        "label_en": "Mažųjų tvarkaraštis",
-        "group_en": "Mažųjų tvarkaraštis",
-        "alt_en": ""
-      },
-      {
-        "selector": "main > article:nth-of-type(1) > section:nth-of-type(2) > table:nth-of-type(1)",
+        "selector": "main > article:nth-of-type(1) > div:nth-of-type(1) > section:nth-of-type(1) > details:nth-of-type(2) > table:nth-of-type(1)",
         "kind": "table",
-        "lt": "Rugsėjo 13 d.",
-        "label_lt": "Rugsėjo 13 d.",
-        "group_lt": "Rugsėjo 13 d.",
+        "lt": "1 klasė: šeštadienio tvarkaraštis",
+        "label_lt": "1 klasė: šeštadienio tvarkaraštis",
+        "group_lt": "1 klasė: šeštadienio tvarkaraštis",
         "headers": [
           {
-            "lt": "Laikas / data",
-            "en": "Laikas / data"
+            "lt": "Laikas",
+            "en": "Time"
           },
           {
             "lt": "Veikla",
-            "en": "Veikla"
+            "en": "Activity"
           }
         ],
         "rows": [
           [
             {
-              "lt": "Rugsėjo 13 d.",
-              "en": "Rugsėjo 13 d."
+              "lt": "9:30–9:45",
+              "en": "9:30–9:45"
             },
             {
-              "lt": "Pirmasis „Zuikių“ klubo susitikimas",
-              "en": "Pirmasis „Zuikių“ klubo susitikimas"
+              "lt": "Bendra dienos pradžia: himnas ir pranešimai",
+              "en": "School-wide opening: anthem and announcements"
             }
           ],
           [
             {
-              "lt": "2 kartus per mėnesį",
-              "en": "2 kartus per mėnesį"
+              "lt": "9:45–10:00",
+              "en": "9:45–10:00"
             },
             {
-              "lt": "Susitikimai vyksta visus mokslo metus",
-              "en": "Susitikimai vyksta visus mokslo metus"
+              "lt": "Bendras darželio ir pirmokų ryto ratelis",
+              "en": "Shared morning circle with kindergarten and Grade 1"
             }
           ],
           [
             {
-              "lt": "9:30–12:00",
-              "en": "9:30–12:00"
+              "lt": "10:00–10:45",
+              "en": "10:00–10:45"
             },
             {
-              "lt": "Žaidybinės lietuviškos veiklos mažiesiems ir jų šeimoms",
-              "en": "Žaidybinės lietuviškos veiklos mažiesiems ir jų šeimoms"
+              "lt": "Teminė lietuvių kalbos pamoka",
+              "en": "Themed Lithuanian language lesson"
             }
           ],
           [
             {
-              "lt": "Po 12:00",
-              "en": "Po 12:00"
+              "lt": "10:45–11:00",
+              "en": "10:45–11:00"
             },
             {
-              "lt": "Laisvas žaidimas mokyklos žaidimų aikštelėje su tėvelių priežiūra",
-              "en": "Laisvas žaidimas mokyklos žaidimų aikštelėje su tėvelių priežiūra"
+              "lt": "Pertrauka",
+              "en": "Break"
+            }
+          ],
+          [
+            {
+              "lt": "11:00–11:45",
+              "en": "11:00–11:45"
+            },
+            {
+              "lt": "Muzika ir šokiai",
+              "en": "Music and dance"
+            }
+          ],
+          [
+            {
+              "lt": "11:45–12:00",
+              "en": "11:45–12:00"
+            },
+            {
+              "lt": "Skaitymas klasėje",
+              "en": "Classroom reading"
+            }
+          ],
+          [
+            {
+              "lt": "12:00–12:30",
+              "en": "12:00–12:30"
+            },
+            {
+              "lt": "Pietūs",
+              "en": "Lunch"
+            }
+          ],
+          [
+            {
+              "lt": "12:30–13:15",
+              "en": "12:30–13:15"
+            },
+            {
+              "lt": "Kūrybinė arba bendra klasių veikla",
+              "en": "Creative or shared class activity"
+            }
+          ],
+          [
+            {
+              "lt": "13:15–13:30",
+              "en": "13:15–13:30"
+            },
+            {
+              "lt": "Atsisveikinimas ir tvarkymasis",
+              "en": "Goodbyes and cleanup"
             }
           ]
         ],
-        "id": "f89680018cb6a",
-        "en": "Rugsėjo 13 d.",
-        "label_en": "Rugsėjo 13 d.",
-        "group_en": "Rugsėjo 13 d.",
+        "id": "fa7482bda4d55",
+        "en": "Grade 1: Saturday schedule",
+        "label_en": "Grade 1: Saturday schedule",
+        "group_en": "Grade 1: Saturday schedule",
         "alt_en": "",
         "legacy_headers": [
-          "fdeb3560d5ad3",
-          "f63501ac94126"
+          null,
+          null
         ],
         "legacy_rows": [
           [
-            "fef82f98b7b21",
-            "f0c83f7d02404"
+            null,
+            null
           ],
           [
-            "f1d740efb5749",
-            "fb222878e5711"
+            null,
+            null
           ],
           [
-            "f4398440792cc",
-            "f7f1a5213fc94"
+            null,
+            null
           ],
           [
-            "f4b09700d1e90",
-            "f8680d8496da7"
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
           ]
         ],
-        "legacy_title": "fef82f98b7b21"
+        "legacy_title": null
       },
       {
-        "selector": "main > article:nth-of-type(1) > section:nth-of-type(2) > p:nth-of-type(2)",
-        "textIndex": 1,
+        "selector": "main > article:nth-of-type(1) > div:nth-of-type(1) > section:nth-of-type(1) > details:nth-of-type(3) > summary:nth-of-type(1)",
+        "textIndex": 0,
         "kind": "text",
-        "lt": "– smagi proga susipažinti su lietuvių kalba, dainomis, eilėraštukais ir tradicijomis. Čia svarbiausia draugystė, šypsenos ir pirmieji žingsneliai lietuviškoje aplinkoje.",
-        "group_lt": "Mažųjų tvarkaraštis",
-        "label_lt": "– smagi proga susipažinti su lietuvių kalba, dainomis, eilėraštukais ir tradicijomis. Čia svarbiausi",
-        "id": "faebcc2040a78",
-        "en": "– smagi proga susipažinti su lietuvių kalba, dainomis, eilėraštukais ir tradicijomis. Čia svarbiausia draugystė, šypsenos ir pirmieji žingsneliai lietuviškoje aplinkoje.",
-        "label_en": "– smagi proga susipažinti su lietuvių kalba, dainomis, eilėraštukais ir tradicijomis. Čia svarbiausi",
-        "group_en": "Mažųjų tvarkaraštis",
+        "lt": "2–3 ir 4 klasės",
+        "group_lt": "Tvarkaraščiai pagal klases",
+        "label_lt": "2–3 ir 4 klasės",
+        "id": "f578b9c859cce",
+        "en": "Grades 2–3 and 4",
+        "label_en": "Grades 2–3 and 4",
+        "group_en": "Schedules by class",
         "alt_en": ""
       },
       {
-        "selector": "main > article:nth-of-type(1) > section:nth-of-type(2) > p:nth-of-type(2) > b:nth-of-type(1)",
+        "selector": "main > article:nth-of-type(1) > div:nth-of-type(1) > section:nth-of-type(1) > details:nth-of-type(3) > table:nth-of-type(1)",
+        "kind": "table",
+        "lt": "2–3 ir 4 klasės: šeštadienio tvarkaraštis",
+        "label_lt": "2–3 ir 4 klasės: šeštadienio tvarkaraštis",
+        "group_lt": "2–3 ir 4 klasės: šeštadienio tvarkaraštis",
+        "headers": [
+          {
+            "lt": "Laikas",
+            "en": "Time"
+          },
+          {
+            "lt": "Veikla",
+            "en": "Activity"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "lt": "9:30–9:45",
+              "en": "9:30–9:45"
+            },
+            {
+              "lt": "Bendra dienos pradžia: himnas ir pranešimai",
+              "en": "School-wide opening: anthem and announcements"
+            }
+          ],
+          [
+            {
+              "lt": "9:45–10:45",
+              "en": "9:45–10:45"
+            },
+            {
+              "lt": "Ryto ratas, skaitymas ir teminė lietuvių kalbos pamoka",
+              "en": "Morning circle, reading, and a themed Lithuanian lesson"
+            }
+          ],
+          [
+            {
+              "lt": "10:45–11:00",
+              "en": "10:45–11:00"
+            },
+            {
+              "lt": "Pertrauka",
+              "en": "Break"
+            }
+          ],
+          [
+            {
+              "lt": "11:00–11:45",
+              "en": "11:00–11:45"
+            },
+            {
+              "lt": "Muzika ir šokiai",
+              "en": "Music and dance"
+            }
+          ],
+          [
+            {
+              "lt": "11:45–12:00",
+              "en": "11:45–12:00"
+            },
+            {
+              "lt": "Skaitymas klasėje",
+              "en": "Classroom reading"
+            }
+          ],
+          [
+            {
+              "lt": "12:00–12:30",
+              "en": "12:00–12:30"
+            },
+            {
+              "lt": "Pietūs",
+              "en": "Lunch"
+            }
+          ],
+          [
+            {
+              "lt": "12:30–13:15",
+              "en": "12:30–13:15"
+            },
+            {
+              "lt": "Trečia pamoka",
+              "en": "Third lesson"
+            }
+          ],
+          [
+            {
+              "lt": "13:15–13:30",
+              "en": "13:15–13:30"
+            },
+            {
+              "lt": "Atsisveikinimas ir tvarkymasis",
+              "en": "Goodbyes and cleanup"
+            }
+          ]
+        ],
+        "id": "fd89adf5188eb",
+        "en": "Grades 2–3 and 4: Saturday schedule",
+        "label_en": "Grades 2–3 and 4: Saturday schedule",
+        "group_en": "Grades 2–3 and 4: Saturday schedule",
+        "alt_en": "",
+        "legacy_headers": [
+          null,
+          null
+        ],
+        "legacy_rows": [
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ]
+        ],
+        "legacy_title": null
+      },
+      {
+        "selector": "main > article:nth-of-type(1) > div:nth-of-type(1) > section:nth-of-type(1) > details:nth-of-type(4) > summary:nth-of-type(1)",
         "textIndex": 0,
         "kind": "text",
-        "lt": "„Zuikių“ grupė (1–4 m. vaikams)",
-        "group_lt": "Mažųjų tvarkaraštis",
-        "label_lt": "„Zuikių“ grupė (1–4 m. vaikams)",
-        "id": "f103080bae66e",
-        "en": "„Zuikių“ grupė (1–4 m. vaikams)",
-        "label_en": "„Zuikių“ grupė (1–4 m. vaikams)",
-        "group_en": "Mažųjų tvarkaraštis",
+        "lt": "5–6 klasės",
+        "group_lt": "Tvarkaraščiai pagal klases",
+        "label_lt": "5–6 klasės",
+        "id": "f6c4879ee8b7a",
+        "en": "Grades 5–6",
+        "label_en": "Grades 5–6",
+        "group_en": "Schedules by class",
+        "alt_en": ""
+      },
+      {
+        "selector": "main > article:nth-of-type(1) > div:nth-of-type(1) > section:nth-of-type(1) > details:nth-of-type(4) > table:nth-of-type(1)",
+        "kind": "table",
+        "lt": "5–6 klasės: šeštadienio tvarkaraštis",
+        "label_lt": "5–6 klasės: šeštadienio tvarkaraštis",
+        "group_lt": "5–6 klasės: šeštadienio tvarkaraštis",
+        "headers": [
+          {
+            "lt": "Laikas",
+            "en": "Time"
+          },
+          {
+            "lt": "Veikla",
+            "en": "Activity"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "lt": "9:30–9:45",
+              "en": "9:30–9:45"
+            },
+            {
+              "lt": "Bendra dienos pradžia: himnas ir pranešimai",
+              "en": "School-wide opening: anthem and announcements"
+            }
+          ],
+          [
+            {
+              "lt": "9:45–10:45",
+              "en": "9:45–10:45"
+            },
+            {
+              "lt": "Pirma pamoka",
+              "en": "First lesson"
+            }
+          ],
+          [
+            {
+              "lt": "10:45–11:00",
+              "en": "10:45–11:00"
+            },
+            {
+              "lt": "Pertrauka",
+              "en": "Break"
+            }
+          ],
+          [
+            {
+              "lt": "11:00–12:00",
+              "en": "11:00–12:00"
+            },
+            {
+              "lt": "Antra pamoka",
+              "en": "Second lesson"
+            }
+          ],
+          [
+            {
+              "lt": "12:00–12:30",
+              "en": "12:00–12:30"
+            },
+            {
+              "lt": "Pietūs",
+              "en": "Lunch"
+            }
+          ],
+          [
+            {
+              "lt": "12:30–13:15",
+              "en": "12:30–13:15"
+            },
+            {
+              "lt": "Muzika ir šokiai",
+              "en": "Music and dance"
+            }
+          ],
+          [
+            {
+              "lt": "13:15–13:30",
+              "en": "13:15–13:30"
+            },
+            {
+              "lt": "Apibendrinimas, namų darbų aptarimas ir tvarkymasis",
+              "en": "Wrap-up, homework instructions, and cleanup"
+            }
+          ]
+        ],
+        "id": "f8a944d5794e4",
+        "en": "Grades 5–6: Saturday schedule",
+        "label_en": "Grades 5–6: Saturday schedule",
+        "group_en": "Grades 5–6: Saturday schedule",
+        "alt_en": "",
+        "legacy_headers": [
+          null,
+          null
+        ],
+        "legacy_rows": [
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ]
+        ],
+        "legacy_title": null
+      },
+      {
+        "selector": "main > article:nth-of-type(1) > div:nth-of-type(1) > section:nth-of-type(1) > details:nth-of-type(5) > summary:nth-of-type(1)",
+        "textIndex": 0,
+        "kind": "text",
+        "lt": "7–8 klasės",
+        "group_lt": "Tvarkaraščiai pagal klases",
+        "label_lt": "7–8 klasės",
+        "id": "f27126a7f5da1",
+        "en": "Grades 7–8",
+        "label_en": "Grades 7–8",
+        "group_en": "Schedules by class",
+        "alt_en": ""
+      },
+      {
+        "selector": "main > article:nth-of-type(1) > div:nth-of-type(1) > section:nth-of-type(1) > details:nth-of-type(5) > table:nth-of-type(1)",
+        "kind": "table",
+        "lt": "7–8 klasės: šeštadienio tvarkaraštis",
+        "label_lt": "7–8 klasės: šeštadienio tvarkaraštis",
+        "group_lt": "7–8 klasės: šeštadienio tvarkaraštis",
+        "headers": [
+          {
+            "lt": "Laikas",
+            "en": "Time"
+          },
+          {
+            "lt": "Veikla",
+            "en": "Activity"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "lt": "9:30–9:45",
+              "en": "9:30–9:45"
+            },
+            {
+              "lt": "Bendra dienos pradžia: himnas ir pranešimai",
+              "en": "School-wide opening: anthem and announcements"
+            }
+          ],
+          [
+            {
+              "lt": "9:45–10:45",
+              "en": "9:45–10:45"
+            },
+            {
+              "lt": "Žodyno plėtra, gramatika ir skaitymas",
+              "en": "Vocabulary, grammar, and reading"
+            }
+          ],
+          [
+            {
+              "lt": "10:45–11:00",
+              "en": "10:45–11:00"
+            },
+            {
+              "lt": "Pertrauka",
+              "en": "Break"
+            }
+          ],
+          [
+            {
+              "lt": "11:00–12:00",
+              "en": "11:00–12:00"
+            },
+            {
+              "lt": "Rašymas ir kūrybiniai darbai",
+              "en": "Writing and creative work"
+            }
+          ],
+          [
+            {
+              "lt": "12:00–12:30",
+              "en": "12:00–12:30"
+            },
+            {
+              "lt": "Pietūs",
+              "en": "Lunch"
+            }
+          ],
+          [
+            {
+              "lt": "12:30–13:15",
+              "en": "12:30–13:15"
+            },
+            {
+              "lt": "Muzika ir šokiai",
+              "en": "Music and dance"
+            }
+          ],
+          [
+            {
+              "lt": "13:15–13:30",
+              "en": "13:15–13:30"
+            },
+            {
+              "lt": "Apibendrinimas, namų darbų aptarimas ir tvarkymasis",
+              "en": "Wrap-up, homework instructions, and cleanup"
+            }
+          ]
+        ],
+        "id": "f55751b91754a",
+        "en": "Grades 7–8: Saturday schedule",
+        "label_en": "Grades 7–8: Saturday schedule",
+        "group_en": "Grades 7–8: Saturday schedule",
+        "alt_en": "",
+        "legacy_headers": [
+          null,
+          null
+        ],
+        "legacy_rows": [
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ]
+        ],
+        "legacy_title": null
+      },
+      {
+        "selector": "main > article:nth-of-type(1) > div:nth-of-type(1) > section:nth-of-type(1) > details:nth-of-type(6) > summary:nth-of-type(1)",
+        "textIndex": 0,
+        "kind": "text",
+        "lt": "Šokiai, dainos ir tradicijos",
+        "group_lt": "Tvarkaraščiai pagal klases",
+        "label_lt": "Šokiai, dainos ir tradicijos",
+        "id": "f9deb3c820c57",
+        "en": "Dance, songs, and traditions",
+        "label_en": "Dance, songs, and traditions",
+        "group_en": "Schedules by class",
+        "alt_en": ""
+      },
+      {
+        "selector": "main > article:nth-of-type(1) > div:nth-of-type(1) > section:nth-of-type(1) > details:nth-of-type(6) > table:nth-of-type(1)",
+        "kind": "table",
+        "lt": "Šokiai, dainos ir tradicijos: šeštadienio tvarkaraštis",
+        "label_lt": "Šokiai, dainos ir tradicijos: šeštadienio tvarkaraštis",
+        "group_lt": "Šokiai, dainos ir tradicijos: šeštadienio tvarkaraštis",
+        "headers": [
+          {
+            "lt": "Laikas",
+            "en": "Time"
+          },
+          {
+            "lt": "Veikla",
+            "en": "Activity"
+          }
+        ],
+        "rows": [
+          [
+            {
+              "lt": "10:00–10:45",
+              "en": "10:00–10:45"
+            },
+            {
+              "lt": "Darželis (kartais iki 10:30)",
+              "en": "Kindergarten (sometimes ending at 10:30)"
+            }
+          ],
+          [
+            {
+              "lt": "11:00–11:45",
+              "en": "11:00–11:45"
+            },
+            {
+              "lt": "1, 2–3 ir 4 klasės",
+              "en": "Grades 1, 2–3, and 4"
+            }
+          ],
+          [
+            {
+              "lt": "12:30–13:15",
+              "en": "12:30–13:15"
+            },
+            {
+              "lt": "5–6 ir 7–8 klasės",
+              "en": "Grades 5–6 and 7–8"
+            }
+          ]
+        ],
+        "id": "ff9068e2c719c",
+        "en": "Dance, songs, and traditions: Saturday schedule",
+        "label_en": "Dance, songs, and traditions: Saturday schedule",
+        "group_en": "Dance, songs, and traditions: Saturday schedule",
+        "alt_en": "",
+        "legacy_headers": [
+          null,
+          null
+        ],
+        "legacy_rows": [
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ],
+          [
+            null,
+            null
+          ]
+        ],
+        "legacy_title": null
+      },
+      {
+        "selector": "main > article:nth-of-type(1) > div:nth-of-type(1) > section:nth-of-type(2) > h2:nth-of-type(1)",
+        "textIndex": 0,
+        "kind": "text",
+        "lt": "„Zuikių“ klubas",
+        "group_lt": "„Zuikių“ klubas",
+        "label_lt": "„Zuikių“ klubas",
+        "id": "fcea21cda2779",
+        "en": "Bunny Club",
+        "label_en": "Bunny Club",
+        "group_en": "Bunny Club",
+        "alt_en": ""
+      },
+      {
+        "selector": "main > article:nth-of-type(1) > div:nth-of-type(1) > section:nth-of-type(2) > p:nth-of-type(1)",
+        "textIndex": 0,
+        "kind": "text",
+        "lt": "„Zuikių“ klubo susitikimų datas, šventes ir tvarkaraščio pakeitimus rasite mokyklos kalendoriuje.",
+        "group_lt": "„Zuikių“ klubas",
+        "label_lt": "„Zuikių“ klubo susitikimų datas, šventes ir tvarkaraščio pakeitimus rasite mokyklos kalendoriuje.",
+        "id": "ff8b52a8a2f91",
+        "en": "Check the school calendar for Bunny Club meetups, special events, and schedule changes.",
+        "label_en": "Check the school calendar for Bunny Club meetups, special events, and schedule changes.",
+        "group_en": "Bunny Club",
         "alt_en": ""
       }
     ]

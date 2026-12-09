@@ -64,12 +64,11 @@ Last updated: 2026-12-08 Pacific. Read this at the start of each session; update
 - Verified source content remains in `tools/source-cache/manifest.json` and `tools/source-cache/validation.json`. The original import already contains the latest 2026–2027, 2026-09-13 and 2026-09-14 news content.
 - Validation: JavaScript syntax and 17 regression tests passed; changed local relative links were checked and no missing targets were reported.
 
-## Current task: external schedule page link
+## Class schedules
 
-- Added a responsive external schedule card to `pages/tvarkarastis.html`.
-- The card links to the provided Google Sites schedule document in a new tab.
-- Private Google Sites edit/iframe embedding was avoided because it can show a sign-in prompt to public visitors.
-- Validation: HTML diagnostics, JavaScript syntax and local diff checks passed.
+- The schedule page uses expandable, bilingual Saturday tables based on the documents embedded in the user-provided Google Sites timetable page. The class documents take precedence for dance and music times. The page notes that times and activities may change.
+- Removed the first-day schedule and replaced the private edit link with the internal school calendar link. No teacher names, school years, or class sizes are copied. The Google Sites source is unchanged.
+- The schedule has new CMS field IDs so older first-day overrides cannot replace the new template. Other page catalogs and drafts are unchanged.
 
 ## Facebook updates in Naujienos
 
