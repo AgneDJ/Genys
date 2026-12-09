@@ -478,10 +478,11 @@ document.querySelectorAll("[data-lang]").forEach((button) =>
     }
   }),
 );
-loadDatabase().then(() => {
-  try {
-    if (localStorage.getItem("sf-genys-language") === "en")
-      document.querySelector('[data-lang="en"]').click();
-  } catch {}
-});
+// Restore the language before loading remote content, so a late response
+// cannot close a menu the visitor has already opened.
+try {
+  if (localStorage.getItem("sf-genys-language") === "en")
+    document.querySelector('[data-lang="en"]').click();
+} catch {}
+loadDatabase();
 loadTeachers();
