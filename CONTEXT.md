@@ -16,7 +16,7 @@ Last updated: 2026-12-08 Pacific. Read this at the start of each session; update
 
 - Missing Google Sites content/media imported from school source pages. Historical material retained in clearly marked archive areas.
 - Fixed duplicate English/Lithuanian Contacts menu label and duplicate Street View window.
-- Header dropdowns are exclusive on desktop and mobile, close on a second click, outside click or Escape, and reset when the mobile menu closes.
+- Header dropdowns are exclusive on desktop and mobile, close on a second click, outside click or Escape, and reset when the mobile menu closes. The nav scripts and styles use versioned links and revalidate on Vercel to avoid stale browser assets. A restored page closes the previous menu state.
 - Removed the San Franciskas · Kalifornija / Tėvams | Mokytojams | Bendruomenei bar.
 - Public top Registration button is commented out with an uppercase explanation.
 - Latest news shows four cards; older news follows in the archive, with archive link after latest news.

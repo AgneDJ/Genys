@@ -81,6 +81,7 @@ def append_content(path,content):
     original=original.replace('</article>',content+'\n</article>',1)
     file.write_text(original,encoding='utf8')
 def new_page(path,title,content):
-    css=rel(path,'pages/article.css');extra=rel(path,'pages/source-content.css');nav=rel(path,'pages/site-nav.js')
+    nav_revision='?v=nav-20261209-3'
+    css=rel(path,'pages/article.css')+nav_revision;extra=rel(path,'pages/source-content.css');nav=rel(path,'pages/site-nav.js')+nav_revision
     file=ROOT/path; file.parent.mkdir(parents=True,exist_ok=True)
     file.write_text('<!doctype html>\n<html lang="lt"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>'+html.escape(title)+' | SF Genys</title><link rel="stylesheet" href="'+css+'"><link rel="stylesheet" href="'+extra+'"></head><body><main class="page"><article class="article"><p class="eyebrow">SF GENYS</p><h1>'+html.escape(title)+'</h1>'+content+'</article></main><script src="'+nav+'" defer></script></body></html>',encoding='utf8')

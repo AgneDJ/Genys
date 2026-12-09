@@ -63,6 +63,9 @@
     document.dispatchEvent(new CustomEvent('sf-genys-language-change', { detail: { language: lang } }));
   };
   document.querySelectorAll('.site-nav [data-lang]').forEach(item => item.addEventListener('click', () => setLanguage(item.dataset.lang)));
+  window.addEventListener('pageshow', event => {
+    if (event.persisted) closeMenu();
+  });
   button.addEventListener('click', () => {
     if (menu.classList.contains('open')) return closeMenu();
     menu.classList.add('open');

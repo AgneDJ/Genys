@@ -300,6 +300,9 @@ const closeMenu = () => {
     document.documentElement.lang === "en" ? "Open menu" : "Atidaryti meniu",
   );
 };
+window.addEventListener("pageshow", (event) => {
+  if (event.persisted) closeMenu();
+});
 menuButton.addEventListener("click", () => {
   if (mainNav.classList.contains("open")) return closeMenu();
   mainNav.classList.add("open");
