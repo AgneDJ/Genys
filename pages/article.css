@@ -32,3 +32,6 @@
 .facebook-gallery-card{grid-column:1/-1;min-width:0;padding:24px 0 0}
 .facebook-gallery-card>:not(iframe){margin-inline:24px}
 .facebook-photo-frame{display:block;width:100%;max-width:350px;height:900px;margin:18px auto 0;border:0}
+.event-archive{margin:36px 0}
+.event-archive h3{font:600 clamp(1.32rem,3vw,1.9rem)/1.2 "Playfair Display",serif;margin:8px 0}
+.event-poster img{max-height:none;object-fit:contain;background:#fffaf3}

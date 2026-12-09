@@ -2,6 +2,8 @@
   const target = document.querySelector('[data-content-article]');
   const eventList = document.querySelector('[data-content-events]');
   if (!target && !eventList) return;
+  const eventPoster = document.querySelector('.event-poster img[data-alt-en]');
+  const localPosterAlt = eventPoster?.alt;
   let content, lang = 'lt';
   try { if (localStorage.getItem('sf-genys-language') === 'en') lang = 'en'; } catch {}
   const node = (tag, text, className) => {
@@ -47,6 +49,7 @@
     return result;
   };
   const render = () => {
+    if (eventPoster) eventPoster.alt = lang === 'en' ? eventPoster.dataset.altEn : localPosterAlt;
     if (!content) return;
     if (target) {
       const slug = new URLSearchParams(location.search).get('slug');
@@ -56,9 +59,13 @@
       document.documentElement.lang = lang;
     }
     if (eventList) {
-      const posts = content.posts.filter(post => post.kind === 'event');
+      // The seed had an undated January placeholder for the October presentation.
+      // Preserve other events, including a separately dated future appearance.
+      const posts = content.posts.filter(post => post.kind === 'event' && !(
+        post.slug === 'susitikimas-su-adrijumi-kveda' && !post.date && /^Sausio 17\b/i.test(post.date_label_lt || '')
+      ));
       eventList.replaceChildren(...posts.map(post => article(post, true)));
-      if (!posts.length) eventList.append(node('p', lang === 'en' ? 'No events have been announced yet.' : 'Renginiai dar nepaskelbti.'));
+      if (!posts.length) eventList.append(node('p', lang === 'en' ? 'No new events have been announced.' : 'Naujų renginių kol kas nepaskelbta.'));
     }
   };
   document.addEventListener('sf-genys-language-change', event => { lang = event.detail.language === 'en' ? 'en' : 'lt'; render(); });

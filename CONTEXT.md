@@ -86,6 +86,10 @@ Last updated: 2026-12-08 Pacific. Read this at the start of each session; update
 - Use ISO dates in site data and the CMS Date field. Without a precise date, keep a month label or school-year range. Event date labels and archived source prose are unchanged.
 - The “Sėkmės, Aidai!” card and its static and dynamic articles use the same supplied Golden Gate Bridge community photo, not the default news image.
 
+## Statera event archive
+
+- Renginiai shows the approved Statera poster with the October 17 presentation and a link to its recap. The obsolete January placeholder for the same seed entry is not shown; separately dated CMS events are unaffected.
+
 ## Validation and tools
 
 - JavaScript: node --check on changed scripts. Regression tests: node --test tests/*.test.js (23 checks).
