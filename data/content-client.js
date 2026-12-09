@@ -71,11 +71,32 @@
   const sortNews = items => items.filter(item => item && typeof item.title === 'string' && item.title.trim())
     .sort((a, b) => publicationDate(b).localeCompare(publicationDate(a)));
   const postLink = post => new URL('pages/straipsnis.html?slug=' + encodeURIComponent(post.slug), root).href;
+  const aidaiPhoto = {
+    url: 'assets/sekmes-aidui-2026.jpg',
+    alt_lt: 'Lietuvių bendruomenė su trispalvėmis ir palaikymo plakatais prie Auksinių Vartų tilto',
+    alt_en: 'Lithuanian community with flags and signs of support by the Golden Gate Bridge'
+  };
+  const postPhotos = post => {
+    const photos = Array.isArray(post.photos) ? post.photos : [];
+    if (post.kind !== 'news' || post.slug !== 'sekmes-aidui-2026') return photos;
+    const replaced = new Set([imageURL(aidaiPhoto.url), imageURL('assets/sf-genys-community.png')]);
+    return [aidaiPhoto, ...photos.filter(item => !replaced.has(imageURL(item?.url)))];
+  };
   const news = post => ({
     date: newsDate(post, 'lt'), publishedDate: post.date, category: 'BENDRUOMENĖ',
     title: text(post, 'title', 'lt'), text: excerpt(post, 'lt'), link: postLink(post),
-    image: imageURL(post.photos?.[0]?.url),
-    en: { date: newsDate(post, 'en'), category: 'COMMUNITY', title: text(post, 'title', 'en'), text: excerpt(post, 'en') }
+    image: imageURL(postPhotos(post)[0]?.url),
+    imageAlt: text(postPhotos(post)[0] || {}, 'alt', 'lt'),
+    en: { date: newsDate(post, 'en'), category: 'COMMUNITY', title: text(post, 'title', 'en'), text: excerpt(post, 'en'), imageAlt: text(postPhotos(post)[0] || {}, 'alt', 'en') }
   });
-  window.SiteContent = { load, loadSiteData, sortNews, imageURL, text, excerpt, postLink, news, formatNewsDate, newsDate, root };
+  const schoolNews = (content, localNews, translatedFallback) => {
+    const local = Array.isArray(localNews) ? localNews : [];
+    if (!content && !translatedFallback) return sortNews(local);
+    const announcements = local.filter(item => item?.includeWithCms);
+    const rest = content
+      ? content.posts.filter(post => post.kind === 'news' && !announcements.some(item => item.slug && item.slug === post.slug)).map(news)
+      : translatedFallback;
+    return sortNews([...announcements, ...rest]);
+  };
+  window.SiteContent = { load, loadSiteData, sortNews, schoolNews, imageURL, text, excerpt, postLink, postPhotos, news, formatNewsDate, newsDate, root };
 })();

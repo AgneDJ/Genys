@@ -12,18 +12,23 @@
       <p class="eyebrow"><span data-en="COMMUNITY">BENDRUOMENĖ</span> · <time datetime="2026-09-14" data-en="September 14, 2026">2026 m. rugsėjo 14 d.</time></p>
       <h1 data-en="Good luck, Aidas!">Sėkmės, Aidai!</h1>
       <p data-en="The Genys community wishes Aidas Ardzijauskas every success, endurance, and good health on his run across America!">„Genio“ bendruomenė linki kuo didžiausios sėkmės, ištvermės ir sveikatos Aidui Ardzijauskui bėgime per Ameriką!</p>
-      <section class="news-photo-section" aria-labelledby="news-photos-title">
-        <h2 id="news-photos-title" data-en="Moments from the run across America">Bėgimo per Ameriką akimirkos</h2>
-        <!-- RESERVED SPACE FOR THREE PHOTOS: REPLACE EACH SLOT WITH AN IMAGE AND DESCRIPTIVE ALT TEXT. -->
-        <div class="news-photo-gallery" aria-hidden="true">
-          <div class="news-photo-slot"></div>
-          <div class="news-photo-slot"></div>
-          <div class="news-photo-slot"></div>
-        </div>
-      </section>
+      <figure class="article-image">
+        <img src="../../assets/sekmes-aidui-2026.jpg" alt="Žmonės su Lietuvos vėliavomis ir palaikymo plakatais prie Auksinių vartų tilto" style="max-height:none;height:auto;object-fit:contain" decoding="async">
+        <figcaption data-en="The Genys community with Lithuanian flags and support signs by the Golden Gate Bridge">„Genio“ bendruomenė su Lietuvos vėliavomis ir palaikymo plakatais prie Auksinių vartų tilto</figcaption>
+      </figure>
       <p><a class="back" data-en="← All news" href="../../pages/naujienos.html">← Visos naujienos</a></p>
     </article>
   </main>
+  <script>
+    const image = document.querySelector('.article-image img');
+    const lithuanianAlt = image.alt;
+    document.addEventListener('sf-genys-language-change', ({detail}) => {
+      image.alt = detail.language === 'en'
+        ? 'People with Lithuanian flags and support signs by the Golden Gate Bridge'
+        : lithuanianAlt;
+    });
+  </script>
   <script src="../../pages/site-nav.js" defer></script>
-<script src="../../data/content-sections.js" defer></script></body>
+  <script src="../../data/content-sections.js" defer></script>
+</body>
 </html>

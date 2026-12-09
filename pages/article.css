@@ -28,3 +28,7 @@
 .news-poster-card a.news-poster-link{margin-top:8px}
 .news-poster-card .news-poster-link+a{margin-top:0}
 @media(max-width:550px){.news-poster-card.featured-local-news{grid-template-columns:1fr}}
+#ziemos-svente{scroll-margin-top:130px}
+.facebook-gallery-card{grid-column:1/-1;min-width:0;padding:24px 0 0}
+.facebook-gallery-card>:not(iframe){margin-inline:24px}
+.facebook-photo-frame{display:block;width:100%;max-width:350px;height:900px;margin:18px auto 0;border:0}

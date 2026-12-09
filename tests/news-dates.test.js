@@ -47,3 +47,26 @@ test('latest news follows publication across sources, not a future event date', 
   ]);
   assert.equal(items[0].title, 'December event announcement');
 });
+
+test('school announcements render with the CMS and with either static language fallback', () => {
+  const { schoolNews } = context.window.SiteContent;
+  const celebration = { slug:'ziemos-svente', title:'Žiemos šventė', publishedDate:'2026-12-09', date:'2026-12-19', includeWithCms:true };
+  const fallback = [celebration, { title:'Vietinė naujiena', date:'2026-09-14' }];
+  const cms = { posts:[
+    { kind:'news', slug:'actual', title_lt:'Paskelbta CMS', date:'2026-12-08' },
+    { kind:'news', slug:'ziemos-svente', title_lt:'Pakartotinis įrašas', date:'2026-12-09' },
+    { kind:'event', slug:'event', title_lt:'Ne naujiena', date:'2026-12-19' }
+  ] };
+  assert.deepEqual(Array.from(schoolNews(cms, fallback), item=>item.title), ['Žiemos šventė','Paskelbta CMS']);
+  assert.deepEqual(Array.from(schoolNews(null, fallback), item=>item.title), ['Žiemos šventė','Vietinė naujiena']);
+  assert.deepEqual(Array.from(schoolNews(null, fallback, [{title:'Local news',date:'2026-09-14'}]), item=>item.title), ['Žiemos šventė','Local news']);
+});
+
+test('Aidas news uses the supplied cover image and preserves other genuine article photos', () => {
+  const { news, postPhotos } = context.window.SiteContent;
+  const post = { kind:'news', slug:'sekmes-aidui-2026', photos:[{url:'/assets/sf-genys-community.png'},{url:'/assets/another-real-photo.jpg'}] };
+  assert.deepEqual(Array.from(postPhotos(post), item=>item.url), ['assets/sekmes-aidui-2026.jpg','/assets/another-real-photo.jpg']);
+  assert.equal(news(post).image, 'https://example.test/assets/sekmes-aidui-2026.jpg');
+  assert.ok(news(post).en.imageAlt.includes('Golden Gate Bridge'));
+  assert.equal(postPhotos({kind:'news',slug:'other',photos:post.photos}),post.photos);
+});

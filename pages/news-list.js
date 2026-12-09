@@ -27,6 +27,7 @@
     const item = translated ? { ...source, ...source.en } : source;
     const article = element('article', undefined, 'local-news-card');
     article.lang = translated ? 'en' : 'lt';
+    if (item.slug) article.id = item.slug;
     const imageURL = safeURL(item.image);
     const content = imageURL ? element('div') : article;
     if (imageURL) {
@@ -40,7 +41,7 @@
     }
     const meta = element('p', undefined, 'news-meta');
     const date = window.SiteContent?.formatNewsDate(item.date, language) ?? (item.date || '');
-    const dateNode = element(facebook && /^\d{4}-\d{2}(?:-\d{2})?$/.test(item.date) ? 'time' : 'span', date);
+    const dateNode = element(/^\d{4}-\d{2}(?:-\d{2})?$/.test(item.date) ? 'time' : 'span', date);
     if (dateNode.tagName === 'TIME') dateNode.dateTime = item.date;
     meta.append(dateNode, element('b', item.category || ''));
     content.append(meta, element('h3', item.title), element('p', item.text || ''));
@@ -49,11 +50,16 @@
       posterLink.href = imageURL;
       content.append(posterLink);
     }
-    const linkURL = safeURL(item.link);
+    const eventURL = safeURL(item.eventUrl);
+    const linkURL = eventURL || safeURL(item.link);
     if (linkURL) {
-      const label = facebook
-        ? (language === 'en' ? 'View on Facebook ↗' : 'Skaityti „Facebook“ ↗')
-        : (language === 'en' ? 'Read more →' : 'Skaityti daugiau →');
+      const label = eventURL
+        ? (language === 'en' ? 'Event details on Facebook ↗' : 'Renginys „Facebook“ ↗')
+        : facebook
+          ? item.facebookMedia === 'video'
+            ? (language === 'en' ? 'Watch the video on Facebook ↗' : 'Žiūrėti vaizdo įrašą „Facebook“ ↗')
+            : (language === 'en' ? 'View on Facebook ↗' : 'Skaityti „Facebook“ ↗')
+          : (language === 'en' ? 'Read more →' : 'Skaityti daugiau →');
       const link = element('a', label);
       if (facebook) link.setAttribute('aria-label', label + ' ' + item.title);
       link.lang = language;
@@ -61,6 +67,18 @@
       content.append(link);
     }
     if (content !== article) article.append(content);
+    if (facebook && item.facebookMedia === 'photos' && linkURL) {
+      const permalink = new URL(linkURL);
+      if (permalink.origin === 'https://www.facebook.com' && permalink.pathname.startsWith('/sfgenys/posts/')) {
+        article.classList.add('facebook-gallery-card');
+        const frame = element('iframe', undefined, 'facebook-photo-frame');
+        frame.title = language === 'en' ? 'Fall celebration photo gallery on Facebook' : 'Rudens šventės nuotraukos iš „Facebook“';
+        frame.loading = 'lazy';
+        frame.referrerPolicy = 'no-referrer';
+        frame.src = 'https://www.facebook.com/plugins/post.php?' + new URLSearchParams({href: permalink.href, show_text: 'false', width: '350'});
+        article.append(frame);
+      }
+    }
     return article;
   };
   const render = () => {
@@ -81,9 +99,7 @@
     if (!window.SiteContent) return;
     const [content, data] = await Promise.all([SiteContent.load(), SiteContent.loadSiteData()]);
     if (!content && !Array.isArray(data?.news)) return;
-    news = content
-      ? content.posts.filter(post => post.kind === 'news').map(SiteContent.news)
-      : data.news.filter(item => item && typeof item.title === 'string' && item.title.trim());
+    news = SiteContent.schoolNews(content, data?.news);
     facebookNews = Array.isArray(data?.facebookNews) ? SiteContent.sortNews(data.facebookNews) : null;
     loaded = true;
     render();

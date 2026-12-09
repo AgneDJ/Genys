@@ -6,6 +6,7 @@ const localData = {
       title: "Sėkmės, Aidai!",
       text: "„Genio“ bendruomenė linki kuo didžiausios sėkmės, ištvermės ir sveikatos Aidui Ardzijauskui bėgime per Ameriką!",
       link: "articles/naujienos/sekmes-aidui-2026.html",
+      image: "assets/sekmes-aidui-2026.jpg",
     },
     {
       date: "2026-09-13",
@@ -70,6 +71,7 @@ const englishData = {
       title: "Good luck, Aidas!",
       text: "The Genys community wishes Aidas Ardzijauskas every success, endurance, and good health on his run across America!",
       link: "articles/naujienos/sekmes-aidui-2026.html",
+      image: "assets/sekmes-aidui-2026.jpg",
     },
     {
       date: "2026-09-13",
@@ -113,9 +115,9 @@ let database = localData;
 let cmsContent = null;
 function currentData(lang) {
   const fallback = lang === "en" ? englishData : database;
-  const schoolNews = cmsContent
-    ? cmsContent.posts.filter((post) => post.kind === "news").map(SiteContent.news)
-    : fallback.news;
+  const schoolNews = window.SiteContent?.schoolNews(
+    cmsContent, database.news, lang === "en" ? englishData.news : undefined,
+  ) ?? fallback.news;
   const facebookNews = Array.isArray(database.facebookNews) ? database.facebookNews : [];
   const news = (window.SiteContent?.sortNews([...facebookNews, ...schoolNews]) ?? schoolNews)
     .map((item) => (lang === "en" && item.en ? { ...item, ...item.en } : item));
@@ -197,7 +199,7 @@ function render(data) {
         const card = node("a", undefined, "news-preview-card");
         card.href = url(n.link);
         card.append(
-          image(n.image || images[i] || images[0], n.title),
+          image(n.image || images[i] || images[0], n.imageAlt || n.title),
           node("span", n.category),
           node("b", n.title),
           node("small", n.text),

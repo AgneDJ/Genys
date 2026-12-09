@@ -74,9 +74,9 @@ Last updated: 2026-12-08 Pacific. Read this at the start of each session; update
 ## Facebook updates in Naujienos
 
 - This update applies to the source website, not the Google Sites copy.
-- The `facebook-news` block in `pages/naujienos.html` shows Lithuanian and English cards for the December 19 winter celebration and the Baltic Christmas Fair, linked to the verified public Facebook event and original post. The school Facebook page has its own link.
-- The Facebook cards and the home-page news feature share the `facebookNews` array in `data/site-data.json`. The home page picks the newest update across CMS and curated news by publication date (not a future event date). Static Facebook cards are only the fallback when JS/data is unavailable. The school and historical news archive is still separate.
-- No automatic sync from Facebook, remote Facebook embed, or copied student media. The approved public winter celebration poster is stored as a local image, opens full-size, and appears in the news and on the homepage as the latest update while it remains newest.
+- The Facebook section shows the Baltic Christmas Fair, the fall celebration photo post, and the `Statera` book presentation video in publication order. The December 19 winter celebration and its approved poster are in School News, not duplicated in the Facebook section. The homepage links directly to the school announcement; the original public Facebook event is only a secondary link.
+- Both news surfaces read `data/site-data.json`: repository-managed school announcements use `news` with `includeWithCms: true`; selected Facebook posts use `facebookNews`. The home page picks the newest update by publication date, not a future event date. The historical archive is still separate.
+- No automatic sync from Facebook or copied student media. The fall celebration photos use the original public Facebook post embed; all other Facebook content is linked. The approved public winter celebration poster is stored as a local image, opens full-size, and appears in the news and on the homepage as the latest update while it remains newest.
 - Validated the card layout at 1365 and 390 pixels, the language switch, navigation targets, no Facebook requests before clicks, and all 17 existing tests.
 - Check the GitHub commit and the public Naujienos page independently to confirm publication.
 
@@ -84,10 +84,11 @@ Last updated: 2026-12-08 Pacific. Read this at the start of each session; update
 
 - News cards, the dynamic archive, article dates, and the home news feature format structured dates in Lithuanian and English using UTC to avoid a calendar-day shift.
 - Use ISO dates in site data and the CMS Date field. Without a precise date, keep a month label or school-year range. Event date labels and archived source prose are unchanged.
+- The “Sėkmės, Aidai!” card and its static and dynamic articles use the same supplied Golden Gate Bridge community photo, not the default news image.
 
 ## Validation and tools
 
-- JavaScript: node --check on changed scripts. Regression tests: node --test tests/*.test.js (21 checks).
+- JavaScript: node --check on changed scripts. Regression tests: node --test tests/*.test.js (23 checks).
 - Use headless Playwright/Edge for desktop and mobile interaction checks. Playwright available in Codex Node dependencies; Edge executable C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe. Mock external accounts/content for editing tests; never send real invitations or attendance.
 - exports: tools/build-google-sites.ps1 requires PowerShell 7, not old Windows PowerShell. Then node tools/validate-google-sites.js. Admin is excluded from Google Sites exports.
 - Static export renderer inlines local JS/CSS/images; content root expressions using document.currentScript.src are rewritten. Public dynamic defaults remain static fallbacks in offline exports.

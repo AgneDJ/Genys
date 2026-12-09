@@ -28,7 +28,7 @@ Open [index.html](index.html) in a browser, or serve this folder with any static
 - Lithuanian and English home-page language switch
 - Registration and calendar embeds
 - Contact page with address, map links, Google Street View, and a chat-style contact interface
-- Naujienos page with school news, a news archive, and selected public Facebook updates. Add selected public posts to `facebookNews` in `data/site-data.json`, newest first, with LT/EN summaries, original links, the display `date`, and a separate `publishedDate` if the post and the event dates differ. The homepage picks the latest item across school and curated news. The site does not import automatically from Facebook or load its widget.
+- Naujienos page with school news, a news archive, and selected public Facebook updates. Add selected public posts to `facebookNews` in `data/site-data.json`, newest first, with LT/EN summaries, original links, the display `date`, and a separate `publishedDate` if the post and the event dates differ. The homepage picks the latest item across school and curated news. School announcements maintained in the repository belong in `news` with `includeWithCms: true` so they appear beside published CMS news, not in the Facebook section. The site does not import automatically from Facebook. For an explicitly selected public photo gallery, `facebookMedia: "photos"` embeds that single original post; video links open the original post.
 
 ## Notes
 

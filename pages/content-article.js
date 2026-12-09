@@ -20,7 +20,7 @@
     result.append(node(target ? 'h1' : 'h2', SiteContent.text(post, 'title', lang)));
     const body = preview ? SiteContent.excerpt(post, lang) : SiteContent.text(post, 'body', lang) || SiteContent.text(post, 'summary', lang);
     body.split(/\n\s*\n|\n/).filter(part => part.trim()).forEach(part => result.append(node('p', part)));
-    const allPhotos = Array.isArray(post.photos) ? post.photos : [];
+    const allPhotos = SiteContent.postPhotos(post);
     const photos = preview ? allPhotos.slice(0, 1) : allPhotos;
     if (photos.length) {
       const grid = node('div', undefined, 'news-photo-gallery');
