@@ -176,14 +176,21 @@ function render(data) {
       link.href = url(n.link);
       copy.append(link);
       if (hasPoster) {
-        const posterLink = node("a", en ? "Open full-size poster ↗" : "Atverti visą plakatą ↗", "news-poster-link");
+        const posterLink = node("a", en ? "Open full-size poster ↗" : "Atverti viso dydžio plakatą ↗", "news-poster-link");
         posterLink.href = url(n.image);
         copy.append(posterLink);
       }
-      card.append(
-        image(n.image || "assets/sf-genys-community.png", n.imageAlt || n.title),
-        copy,
-      );
+      const cover = image(n.image || "assets/sf-genys-community.png", n.imageAlt || n.title);
+      if (hasPoster) {
+        const posterCover = node("a", undefined, "news-poster-cover");
+        posterCover.href = url(n.image);
+        posterCover.setAttribute("aria-label", en ? "Open full-size poster" : "Atverti viso dydžio plakatą");
+        posterCover.append(cover);
+        card.append(posterCover);
+      } else {
+        card.append(cover);
+      }
+      card.append(copy);
       latest.append(card);
     }
   }

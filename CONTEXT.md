@@ -76,7 +76,8 @@ Last updated: 2026-12-08 Pacific. Read this at the start of each session; update
 - This update applies to the source website, not the Google Sites copy.
 - The Facebook section shows the Baltic Christmas Fair, the fall celebration photo post, and the `Statera` book presentation video in publication order. The December 19 winter celebration and its approved poster are in School News, not duplicated in the Facebook section. The homepage links directly to the school announcement; the original public Facebook event is only a secondary link.
 - Both news surfaces read `data/site-data.json`: repository-managed school announcements use `news` with `includeWithCms: true`; selected Facebook posts use `facebookNews`. The home page picks the newest update by publication date, not a future event date. The historical archive is still separate.
-- No automatic sync from Facebook or copied student media. The fall celebration photos use the original public Facebook post embed; all other Facebook content is linked. The approved public winter celebration poster is stored as a local image, opens full-size, and appears in the news and on the homepage as the latest update while it remains newest.
+- No automatic sync from Facebook or copied student media. The fall celebration photos use the original public Facebook post embed; all other Facebook content is linked.
+- The winter celebration remains in School News and in the home feature while newest. Both “Read more” links lead to its bilingual article with readable event details. Clicking the poster or its full-size link opens the original JPEG. The School News heading no longer shows the manual-update label.
 - Validated the card layout at 1365 and 390 pixels, the language switch, navigation targets, no Facebook requests before clicks, and all 17 existing tests.
 - Check the GitHub commit and the public Naujienos page independently to confirm publication.
 

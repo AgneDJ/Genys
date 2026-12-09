@@ -32,4 +32,6 @@ nav details{position:relative}nav summary{list-style:none;cursor:pointer;padding
 .gallery-grid{grid-auto-rows:190px}.editor-login{white-space:nowrap}
 /* Full event artwork remains legible on narrow screens. */
 .latest-card.latest-card--poster img{display:block;width:100%;height:auto;max-height:480px;object-fit:contain;object-position:center;background:#fffaf3}
+.latest-card--poster .news-poster-cover{display:block;cursor:zoom-in}
+.latest-card--poster .news-poster-cover:focus-visible{outline:3px solid var(--blue);outline-offset:-3px}
 .latest-card--poster .news-poster-link{display:block;width:fit-content;margin-top:12px;color:var(--blue);font-size:.84rem;font-weight:700}

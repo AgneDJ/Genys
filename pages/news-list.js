@@ -35,9 +35,17 @@
       const image = element('img');
       image.src = imageURL;
       image.alt = item.imageAlt || item.title;
-      if (item.layout === 'poster') article.classList.add('news-poster-card');
       image.loading = index === 0 && !archive ? 'eager' : 'lazy';
-      article.append(image);
+      if (item.layout === 'poster') {
+        article.classList.add('news-poster-card');
+        const posterCover = element('a', undefined, 'news-poster-cover');
+        posterCover.href = imageURL;
+        posterCover.setAttribute('aria-label', language === 'en' ? 'Open full-size poster' : 'Atverti viso dydžio plakatą');
+        posterCover.append(image);
+        article.append(posterCover);
+      } else {
+        article.append(image);
+      }
     }
     const meta = element('p', undefined, 'news-meta');
     const date = window.SiteContent?.formatNewsDate(item.date, language) ?? (item.date || '');
@@ -46,14 +54,15 @@
     meta.append(dateNode, element('b', item.category || ''));
     content.append(meta, element('h3', item.title), element('p', item.text || ''));
     if (imageURL && item.layout === 'poster') {
-      const posterLink = element('a', language === 'en' ? 'Open full-size poster ↗' : 'Atverti visą plakatą ↗', 'news-poster-link');
+      const posterLink = element('a', language === 'en' ? 'Open full-size poster ↗' : 'Atverti viso dydžio plakatą ↗', 'news-poster-link');
       posterLink.href = imageURL;
       content.append(posterLink);
     }
     const eventURL = safeURL(item.eventUrl);
-    const linkURL = eventURL || safeURL(item.link);
+    const detailURL = safeURL(item.link);
+    const linkURL = detailURL || eventURL;
     if (linkURL) {
-      const label = eventURL
+      const label = !detailURL && eventURL
         ? (language === 'en' ? 'Event details on Facebook ↗' : 'Renginys „Facebook“ ↗')
         : facebook
           ? item.facebookMedia === 'video'
@@ -65,6 +74,12 @@
       link.lang = language;
       link.href = linkURL;
       content.append(link);
+    }
+    if (detailURL && eventURL && detailURL !== eventURL) {
+      const eventLink = element('a', language === 'en' ? 'Event details on Facebook ↗' : 'Renginys „Facebook“ ↗');
+      eventLink.href = eventURL;
+      eventLink.lang = language;
+      content.append(eventLink);
     }
     if (content !== article) article.append(content);
     if (facebook && item.facebookMedia === 'photos' && linkURL) {
