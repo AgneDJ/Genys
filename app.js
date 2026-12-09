@@ -283,7 +283,16 @@ document.querySelector("#gallery-modal").addEventListener("click", (e) => {
 });
 const menuButton = document.querySelector(".menu-btn");
 const mainNav = document.querySelector("#main-nav");
+const dropdowns = [...mainNav.querySelectorAll(":scope > details")];
+for (const dropdown of dropdowns) {
+  dropdown.addEventListener("toggle", () => {
+    if (dropdown.open) {
+      dropdowns.forEach((other) => { if (other !== dropdown) other.open = false; });
+    }
+  });
+}
 const closeMenu = () => {
+  dropdowns.forEach((dropdown) => { dropdown.open = false; });
   mainNav.classList.remove("open");
   menuButton.setAttribute("aria-expanded", "false");
   menuButton.setAttribute(
@@ -292,17 +301,12 @@ const closeMenu = () => {
   );
 };
 menuButton.addEventListener("click", () => {
-  const isOpen = mainNav.classList.toggle("open");
-  menuButton.setAttribute("aria-expanded", String(isOpen));
+  if (mainNav.classList.contains("open")) return closeMenu();
+  mainNav.classList.add("open");
+  menuButton.setAttribute("aria-expanded", "true");
   menuButton.setAttribute(
     "aria-label",
-    document.documentElement.lang === "en"
-      ? isOpen
-        ? "Close menu"
-        : "Open menu"
-      : isOpen
-        ? "Uždaryti meniu"
-        : "Atidaryti meniu",
+    document.documentElement.lang === "en" ? "Close menu" : "Uždaryti meniu",
   );
 });
 document.querySelectorAll("#main-nav a").forEach((link) =>
@@ -314,8 +318,19 @@ document.querySelectorAll("#main-nav a").forEach((link) =>
     closeMenu();
   }),
 );
+document.addEventListener("click", (event) => {
+  if (!mainNav.contains(event.target) && !menuButton.contains(event.target)) closeMenu();
+});
 document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape") closeMenu();
+  if (event.key !== "Escape" || event.defaultPrevented) return;
+  const dropdown = dropdowns.find((item) => item.open);
+  if (dropdown) {
+    if (dropdown.contains(document.activeElement)) dropdown.querySelector("summary").focus();
+    dropdown.open = false;
+  } else if (mainNav.classList.contains("open")) {
+    if (mainNav.contains(document.activeElement)) menuButton.focus();
+    closeMenu();
+  }
 });
 const translations = {
   en: {

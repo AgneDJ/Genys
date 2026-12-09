@@ -23,6 +23,8 @@
       /></a>
       <button
         class="menu-btn"
+        type="button"
+        aria-controls="main-nav"
         aria-label="Atidaryti meniu"
         aria-expanded="false"
       >
@@ -30,7 +32,7 @@
       </button>
       <nav id="main-nav">
         <a class="active" data-nav="home" href="#home">Pradžia</a>
-        <details>
+        <details name="primary-navigation">
           <summary data-nav="about">Apie mus</summary>
           <div class="nav-menu">
             <a data-nav="about-overview" href="pages/apie-mus/index.html">Apie mus – apžvalga</a
@@ -42,7 +44,7 @@
             ><a data-nav="teachers" href="pages/apie-mus/mokytojai.html">Mūsų mokytojai</a>
           </div>
         </details>
-        <details>
+        <details name="primary-navigation">
           <summary data-nav="news">Naujienos</summary>
           <div class="nav-menu">
             <a data-nav="news-overview" href="pages/naujienos.html">Visos naujienos</a>
@@ -50,7 +52,7 @@
           </div>
         </details>
         <a data-nav="schedule" href="pages/tvarkarastis.html">Tvarkaraštis</a>
-        <details>
+        <details name="primary-navigation">
           <summary data-nav="parents">Tėvams</summary>
           <div class="nav-menu">
             <a data-nav="parents-overview" href="pages/tevams/index.html">Tėvams – apžvalga</a

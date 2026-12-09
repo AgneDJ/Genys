@@ -16,6 +16,7 @@ Last updated: 2026-12-08 Pacific. Read this at the start of each session; update
 
 - Missing Google Sites content/media imported from school source pages. Historical material retained in clearly marked archive areas.
 - Fixed duplicate English/Lithuanian Contacts menu label and duplicate Street View window.
+- Header dropdowns are exclusive on desktop and mobile, close on a second click, outside click or Escape, and reset when the mobile menu closes.
 - Removed the San Franciskas · Kalifornija / Tėvams | Mokytojams | Bendruomenei bar.
 - Public top Registration button is commented out with an uppercase explanation.
 - Latest news shows four cards; older news follows in the archive, with archive link after latest news.
@@ -87,9 +88,11 @@ Last updated: 2026-12-08 Pacific. Read this at the start of each session; update
 - Use ISO dates in site data and the CMS Date field. Without a precise date, keep a month label or school-year range. Event date labels and archived source prose are unchanged.
 - The “Sėkmės, Aidai!” card and its static and dynamic articles use the same supplied Golden Gate Bridge community photo, not the default news image.
 
-## Statera event archive
+## Events
 
-- Renginiai shows the approved Statera poster with the October 17 presentation and a link to its recap. The obsolete January placeholder for the same seed entry is not shown; separately dated CMS events are unaffected.
+- Būsimi renginiai lists the December 19 winter celebration, linking to the news article rather than repeating the poster. After the event ends in Pacific time, the event page moves the entry to Praėję renginiai.
+- Praėję renginiai includes the October Rudenėlio celebration and links to its photos in Naujienos. The recap's publication day is not presented as the event day.
+- The approved Statera poster remains with its October 17 presentation and recap link. The obsolete undated January CMS seed is still suppressed.
 
 ## Validation and tools
 
