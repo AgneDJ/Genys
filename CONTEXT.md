@@ -1,6 +1,6 @@
 # SF Genys project context
 
-Last updated: 2026-10-13. Read this at the start of each session; update it after every task as required by AGENTS.md.
+Last updated: 2026-12-08 Pacific. Read this at the start of each session; update it after every task as required by AGENTS.md.
 
 ## Project and workflow
 
@@ -70,6 +70,14 @@ Last updated: 2026-10-13. Read this at the start of each session; update it afte
 - The card links to the provided Google Sites schedule document in a new tab.
 - Private Google Sites edit/iframe embedding was avoided because it can show a sign-in prompt to public visitors.
 - Validation: HTML diagnostics, JavaScript syntax and local diff checks passed.
+
+## Facebook updates in Naujienos
+
+- This update applies to the source website, not the Google Sites copy.
+- The `facebook-news` block in `pages/naujienos.html` shows Lithuanian and English cards for the December 19 winter celebration and the Baltic Christmas Fair, linked to the verified public Facebook event and original post. The school Facebook page has its own link.
+- Cards are maintained in the site source; there is no automatic sync, remote Facebook embed, or copied student media. The existing news list, CMS section selectors and news archive remain unchanged.
+- Validated the card layout at 1365 and 390 pixels, the language switch, navigation targets, no Facebook requests before clicks, and all 17 existing tests.
+- Check the GitHub commit and the public Naujienos page independently to confirm publication.
 
 ## Validation and tools
 

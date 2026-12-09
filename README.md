@@ -28,7 +28,7 @@ Open [index.html](index.html) in a browser, or serve this folder with any static
 - Lithuanian and English home-page language switch
 - Registration and calendar embeds
 - Contact page with address, map links, Google Street View, and a chat-style contact interface
-- Naujienos page with the embedded SF „Genys“ Facebook timeline, which updates as new Facebook posts are published
+- Naujienos page with school news, a news archive, and selected public Facebook updates. To refresh the Facebook cards, edit the `facebook-news` block in `pages/naujienos.html` with short Lithuanian and English summaries and direct links to the original posts. The page does not load a Facebook widget.
 
 ## Notes
 
