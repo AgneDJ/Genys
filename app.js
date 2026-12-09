@@ -153,6 +153,8 @@ function render(data) {
     const n = data.news[0];
     if (n) {
       const card = node("article", undefined, "latest-card");
+      const hasPoster = n.layout === "poster" && n.image;
+      if (hasPoster) card.classList.add("latest-card--poster");
       const copy = node("div");
       const date = window.SiteContent?.formatNewsDate(n.date, en ? "en" : "lt") ?? (n.date || "");
       copy.append(
@@ -171,8 +173,13 @@ function render(data) {
       );
       link.href = url(n.link);
       copy.append(link);
+      if (hasPoster) {
+        const posterLink = node("a", en ? "Open full-size poster ↗" : "Atverti visą plakatą ↗", "news-poster-link");
+        posterLink.href = url(n.image);
+        copy.append(posterLink);
+      }
       card.append(
-        image(n.image || "assets/sf-genys-community.png", n.title),
+        image(n.image || "assets/sf-genys-community.png", n.imageAlt || n.title),
         copy,
       );
       latest.append(card);
@@ -186,7 +193,7 @@ function render(data) {
   ];
   if (preview)
     preview.replaceChildren(
-      ...data.news.slice(0, 4).map((n, i) => {
+      ...data.news.slice(data.news[0]?.layout === "poster" ? 1 : 0).slice(0, 4).map((n, i) => {
         const card = node("a", undefined, "news-preview-card");
         card.href = url(n.link);
         card.append(

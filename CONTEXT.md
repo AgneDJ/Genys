@@ -76,7 +76,7 @@ Last updated: 2026-12-08 Pacific. Read this at the start of each session; update
 - This update applies to the source website, not the Google Sites copy.
 - The `facebook-news` block in `pages/naujienos.html` shows Lithuanian and English cards for the December 19 winter celebration and the Baltic Christmas Fair, linked to the verified public Facebook event and original post. The school Facebook page has its own link.
 - The Facebook cards and the home-page news feature share the `facebookNews` array in `data/site-data.json`. The home page picks the newest update across CMS and curated news by publication date (not a future event date). Static Facebook cards are only the fallback when JS/data is unavailable. The school and historical news archive is still separate.
-- No automatic sync from Facebook, remote Facebook embed, or copied student media.
+- No automatic sync from Facebook, remote Facebook embed, or copied student media. The approved public winter celebration poster is stored as a local image, opens full-size, and appears in the news and on the homepage as the latest update while it remains newest.
 - Validated the card layout at 1365 and 390 pixels, the language switch, navigation targets, no Facebook requests before clicks, and all 17 existing tests.
 - Check the GitHub commit and the public Naujienos page independently to confirm publication.
 

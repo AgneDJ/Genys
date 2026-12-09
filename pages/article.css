@@ -23,3 +23,8 @@
 .teacher-portrait{float:left;width:min(32%,240px);margin:0 28px 20px 0}.teacher-portrait img{display:block;width:100%;height:auto;border-radius:16px}.article:has(>.teacher-portrait){display:flow-root}.teacher-portrait~.source-biography-archive{clear:both}@media(max-width:600px){.teacher-portrait{width:min(42%,180px);margin-right:18px;margin-bottom:14px}}
 
 .schedule-section{overflow-x:auto}.schedule-table caption{text-align:left;caption-side:top;padding:0 0 14px;font:700 1.15rem Georgia,serif;color:#10213d}.schedule-table th,.schedule-table td{min-width:110px;overflow-wrap:anywhere}
+.news-poster-card.featured-local-news{grid-template-columns:minmax(250px,44%) 1fr}
+.news-poster-card.featured-local-news>img{display:block;width:100%;height:auto;min-height:0;max-height:480px;object-fit:contain;background:#fffaf3}
+.news-poster-card a.news-poster-link{margin-top:8px}
+.news-poster-card .news-poster-link+a{margin-top:0}
+@media(max-width:550px){.news-poster-card.featured-local-news{grid-template-columns:1fr}}

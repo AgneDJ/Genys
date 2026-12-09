@@ -33,7 +33,8 @@
       article.classList.add('featured-local-news');
       const image = element('img');
       image.src = imageURL;
-      image.alt = item.title;
+      image.alt = item.imageAlt || item.title;
+      if (item.layout === 'poster') article.classList.add('news-poster-card');
       image.loading = index === 0 && !archive ? 'eager' : 'lazy';
       article.append(image);
     }
@@ -43,6 +44,11 @@
     if (dateNode.tagName === 'TIME') dateNode.dateTime = item.date;
     meta.append(dateNode, element('b', item.category || ''));
     content.append(meta, element('h3', item.title), element('p', item.text || ''));
+    if (imageURL && item.layout === 'poster') {
+      const posterLink = element('a', language === 'en' ? 'Open full-size poster ↗' : 'Atverti visą plakatą ↗', 'news-poster-link');
+      posterLink.href = imageURL;
+      content.append(posterLink);
+    }
     const linkURL = safeURL(item.link);
     if (linkURL) {
       const label = facebook

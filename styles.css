@@ -30,3 +30,6 @@ nav details{position:relative}nav summary{list-style:none;cursor:pointer;padding
 @media(min-width:851px) and (max-width:1200px){.header{gap:14px}.header .brand-logo{width:140px}.header #main-nav{gap:12px}.header #main-nav a,.header #main-nav summary{font-size:.78rem}.header .portal-btn{display:none}}
 
 .gallery-grid{grid-auto-rows:190px}.editor-login{white-space:nowrap}
+/* Full event artwork remains legible on narrow screens. */
+.latest-card.latest-card--poster img{display:block;width:100%;height:auto;max-height:480px;object-fit:contain;object-position:center;background:#fffaf3}
+.latest-card--poster .news-poster-link{display:block;width:fit-content;margin-top:12px;color:var(--blue);font-size:.84rem;font-weight:700}
