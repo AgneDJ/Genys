@@ -23623,9 +23623,9 @@ window.SectionCatalog = [
       {
         "selector": "main > article:nth-of-type(1) > div:nth-of-type(1) > section:nth-of-type(1) > details:nth-of-type(1) > table:nth-of-type(1)",
         "kind": "table",
-        "lt": "Darželis: šeštadienio tvarkaraštis",
-        "label_lt": "Darželis: šeštadienio tvarkaraštis",
-        "group_lt": "Darželis: šeštadienio tvarkaraštis",
+        "lt": "Darželis",
+        "label_lt": "Darželis",
+        "group_lt": "Darželis",
         "headers": [
           {
             "lt": "Laikas",
@@ -23653,8 +23653,8 @@ window.SectionCatalog = [
               "en": "9:45–10:00"
             },
             {
-              "lt": "Bendras darželio ir pirmokų ryto ratelis",
-              "en": "Shared morning circle with kindergarten and Grade 1"
+              "lt": "Ryto ratelis",
+              "en": "Morning circle"
             }
           ],
           [
@@ -23719,9 +23719,9 @@ window.SectionCatalog = [
           ]
         ],
         "id": "fb8ada7e7266f",
-        "en": "Kindergarten: Saturday schedule",
-        "label_en": "Kindergarten: Saturday schedule",
-        "group_en": "Kindergarten: Saturday schedule",
+        "en": "Kindergarten",
+        "label_en": "Kindergarten",
+        "group_en": "Kindergarten",
         "alt_en": "",
         "legacy_headers": [
           null,
@@ -23779,9 +23779,9 @@ window.SectionCatalog = [
       {
         "selector": "main > article:nth-of-type(1) > div:nth-of-type(1) > section:nth-of-type(1) > details:nth-of-type(2) > table:nth-of-type(1)",
         "kind": "table",
-        "lt": "1 klasė: šeštadienio tvarkaraštis",
-        "label_lt": "1 klasė: šeštadienio tvarkaraštis",
-        "group_lt": "1 klasė: šeštadienio tvarkaraštis",
+        "lt": "1 klasė",
+        "label_lt": "1 klasė",
+        "group_lt": "1 klasė",
         "headers": [
           {
             "lt": "Laikas",
@@ -23809,8 +23809,8 @@ window.SectionCatalog = [
               "en": "9:45–10:00"
             },
             {
-              "lt": "Bendras darželio ir pirmokų ryto ratelis",
-              "en": "Shared morning circle with kindergarten and Grade 1"
+              "lt": "Ryto ratelis",
+              "en": "Morning circle"
             }
           ],
           [
@@ -23885,9 +23885,9 @@ window.SectionCatalog = [
           ]
         ],
         "id": "fa7482bda4d55",
-        "en": "Grade 1: Saturday schedule",
-        "label_en": "Grade 1: Saturday schedule",
-        "group_en": "Grade 1: Saturday schedule",
+        "en": "Grade 1",
+        "label_en": "Grade 1",
+        "group_en": "Grade 1",
         "alt_en": "",
         "legacy_headers": [
           null,
@@ -23949,9 +23949,9 @@ window.SectionCatalog = [
       {
         "selector": "main > article:nth-of-type(1) > div:nth-of-type(1) > section:nth-of-type(1) > details:nth-of-type(3) > table:nth-of-type(1)",
         "kind": "table",
-        "lt": "2–3 ir 4 klasės: šeštadienio tvarkaraštis",
-        "label_lt": "2–3 ir 4 klasės: šeštadienio tvarkaraštis",
-        "group_lt": "2–3 ir 4 klasės: šeštadienio tvarkaraštis",
+        "lt": "2–3 ir 4 klasės",
+        "label_lt": "2–3 ir 4 klasės",
+        "group_lt": "2–3 ir 4 klasės",
         "headers": [
           {
             "lt": "Laikas",
@@ -24045,9 +24045,9 @@ window.SectionCatalog = [
           ]
         ],
         "id": "fd89adf5188eb",
-        "en": "Grades 2–3 and 4: Saturday schedule",
-        "label_en": "Grades 2–3 and 4: Saturday schedule",
-        "group_en": "Grades 2–3 and 4: Saturday schedule",
+        "en": "Grades 2–3 and 4",
+        "label_en": "Grades 2–3 and 4",
+        "group_en": "Grades 2–3 and 4",
         "alt_en": "",
         "legacy_headers": [
           null,
@@ -24105,9 +24105,9 @@ window.SectionCatalog = [
       {
         "selector": "main > article:nth-of-type(1) > div:nth-of-type(1) > section:nth-of-type(1) > details:nth-of-type(4) > table:nth-of-type(1)",
         "kind": "table",
-        "lt": "5–6 klasės: šeštadienio tvarkaraštis",
-        "label_lt": "5–6 klasės: šeštadienio tvarkaraštis",
-        "group_lt": "5–6 klasės: šeštadienio tvarkaraštis",
+        "lt": "5–6 klasės",
+        "label_lt": "5–6 klasės",
+        "group_lt": "5–6 klasės",
         "headers": [
           {
             "lt": "Laikas",
@@ -24191,9 +24191,9 @@ window.SectionCatalog = [
           ]
         ],
         "id": "f8a944d5794e4",
-        "en": "Grades 5–6: Saturday schedule",
-        "label_en": "Grades 5–6: Saturday schedule",
-        "group_en": "Grades 5–6: Saturday schedule",
+        "en": "Grades 5–6",
+        "label_en": "Grades 5–6",
+        "group_en": "Grades 5–6",
         "alt_en": "",
         "legacy_headers": [
           null,
@@ -24247,9 +24247,9 @@ window.SectionCatalog = [
       {
         "selector": "main > article:nth-of-type(1) > div:nth-of-type(1) > section:nth-of-type(1) > details:nth-of-type(5) > table:nth-of-type(1)",
         "kind": "table",
-        "lt": "7–8 klasės: šeštadienio tvarkaraštis",
-        "label_lt": "7–8 klasės: šeštadienio tvarkaraštis",
-        "group_lt": "7–8 klasės: šeštadienio tvarkaraštis",
+        "lt": "7–8 klasės",
+        "label_lt": "7–8 klasės",
+        "group_lt": "7–8 klasės",
         "headers": [
           {
             "lt": "Laikas",
@@ -24333,9 +24333,9 @@ window.SectionCatalog = [
           ]
         ],
         "id": "f55751b91754a",
-        "en": "Grades 7–8: Saturday schedule",
-        "label_en": "Grades 7–8: Saturday schedule",
-        "group_en": "Grades 7–8: Saturday schedule",
+        "en": "Grades 7–8",
+        "label_en": "Grades 7–8",
+        "group_en": "Grades 7–8",
         "alt_en": "",
         "legacy_headers": [
           null,
@@ -24389,9 +24389,9 @@ window.SectionCatalog = [
       {
         "selector": "main > article:nth-of-type(1) > div:nth-of-type(1) > section:nth-of-type(1) > details:nth-of-type(6) > table:nth-of-type(1)",
         "kind": "table",
-        "lt": "Šokiai, dainos ir tradicijos: šeštadienio tvarkaraštis",
-        "label_lt": "Šokiai, dainos ir tradicijos: šeštadienio tvarkaraštis",
-        "group_lt": "Šokiai, dainos ir tradicijos: šeštadienio tvarkaraštis",
+        "lt": "Šokiai, dainos ir tradicijos",
+        "label_lt": "Šokiai, dainos ir tradicijos",
+        "group_lt": "Šokiai, dainos ir tradicijos",
         "headers": [
           {
             "lt": "Laikas",
@@ -24435,9 +24435,9 @@ window.SectionCatalog = [
           ]
         ],
         "id": "ff9068e2c719c",
-        "en": "Dance, songs, and traditions: Saturday schedule",
-        "label_en": "Dance, songs, and traditions: Saturday schedule",
-        "group_en": "Dance, songs, and traditions: Saturday schedule",
+        "en": "Dance, songs, and traditions",
+        "label_en": "Dance, songs, and traditions",
+        "group_en": "Dance, songs, and traditions",
         "alt_en": "",
         "legacy_headers": [
           null,

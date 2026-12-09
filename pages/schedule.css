@@ -21,7 +21,17 @@
 .schedule-class summary:focus-visible { outline: 2px solid #245fc8; outline-offset: 2px; }
 .schedule-class[open] summary { border-radius: 16px 16px 0 0; }
 .schedule-table { width: 100%; border-collapse: separate; border-spacing: 0; }
-.schedule-table caption { padding: 14px 18px 9px; text-align: left; font: 600 .86rem "DM Sans", Arial, sans-serif; color: #52627d; }
+.schedule-table caption {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  margin: -1px;
+  padding: 0;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
 .schedule-table th, .schedule-table td {
   padding: 11px 18px;
   border-bottom: 1px solid #e5ebf6;
@@ -36,6 +46,6 @@
 .schedule-note h2 { margin-bottom: 6px; font-size: 1.35rem; }
 .schedule-note p { margin: 0; font-size: .94rem; }
 @media (max-width: 450px) {
-  .schedule-class summary, .schedule-table caption, .schedule-table th, .schedule-table td { padding-left: 12px; padding-right: 12px; }
+  .schedule-class summary, .schedule-table th, .schedule-table td { padding-left: 12px; padding-right: 12px; }
   .schedule-table td:first-child { width: 34%; }
 }
