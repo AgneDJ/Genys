@@ -24409,8 +24409,8 @@ window.SectionCatalog = [
               "en": "10:00–10:45"
             },
             {
-              "lt": "Darželis (kartais iki 10:30)",
-              "en": "Kindergarten (sometimes ending at 10:30)"
+              "lt": "Darželis + Zuikučiai",
+              "en": "Kindergarten + Bunny Club"
             }
           ],
           [

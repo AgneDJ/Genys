@@ -69,7 +69,7 @@ Last updated: 2026-12-08 Pacific. Read this at the start of each session; update
 - The schedule page uses expandable, bilingual Saturday tables based on the documents embedded in the user-provided Google Sites timetable page. The class documents take precedence for dance and music times. The page notes that times and activities may change.
 - Removed the first-day schedule and replaced the private edit link with the internal school calendar link. No teacher names, school years, or class sizes are copied. The Google Sites source is unchanged.
 - The schedule has new CMS field IDs so older first-day overrides cannot replace the new template. Other page catalogs and drafts are unchanged.
-- Class names are the visible group headings, with short screen-reader captions. Both Kindergarten and Grade 1 use “Ryto ratelis” / “Morning circle.”
+- Class names are the visible group headings, with short screen-reader captions. Both Kindergarten and Grade 1 use “Ryto ratelis” / “Morning circle.” The dance and songs timetable lists “Darželis + Zuikučiai” at 10:00–10:45.
 
 ## Facebook updates in Naujienos
 
