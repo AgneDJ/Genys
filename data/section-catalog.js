@@ -2623,8 +2623,8 @@ window.SectionCatalog = [
         "group_lt": "„Genio“ žiemos šventė",
         "label_lt": "Mokyklos salė, 19806 Wisteria St, Castro Valley.",
         "id": "fb0bd6da56863",
-        "en": "School hall, 19806 Wisteria St, Castro Valley.",
-        "label_en": "School hall, 19806 Wisteria St, Castro Valley.",
+        "en": "School hall, 19806 Wisteria St., Castro Valley, CA 94546.",
+        "label_en": "School hall, 19806 Wisteria St., Castro Valley, CA 94546.",
         "group_en": "Genys Winter Celebration",
         "alt_en": ""
       },
@@ -2636,8 +2636,8 @@ window.SectionCatalog = [
         "group_lt": "„Genio“ žiemos šventė",
         "label_lt": "Kviečiame kartu pasidžiaugti lietuviškomis Kūčių ir Kalėdų tradicijomis, dainomis ir šokiais. Sulauk",
         "id": "f544b69ff1346",
-        "en": "Join us for Lithuanian Christmas Eve and Christmas traditions, songs, dancing, and a visit from Santa.",
-        "label_en": "Join us for Lithuanian Christmas Eve and Christmas traditions, songs, dancing, and a visit from Sant",
+        "en": "Community members of all ages are welcome. Students will share Lithuanian Christmas Eve and Christmas traditions and perform Lithuanian dances. We’ll sing holiday songs, welcome Santa Claus, and share a meal together.",
+        "label_en": "Community members of all ages are welcome. Students will share Lithuanian Christmas Eve and Christma",
         "group_en": "Genys Winter Celebration",
         "alt_en": ""
       },
@@ -2677,6 +2677,32 @@ window.SectionCatalog = [
         "en": "Open full-size poster ↗",
         "label_en": "Open full-size poster ↗",
         "group_en": "Genys Winter Celebration",
+        "alt_en": ""
+      },
+      {
+        "selector": "main > article:nth-of-type(1) > section:nth-of-type(1) > h2:nth-of-type(1)",
+        "textIndex": 0,
+        "kind": "text",
+        "lt": "What to bring",
+        "group_lt": "What to bring",
+        "label_lt": "What to bring",
+        "id": "fa48f4d3a0b12",
+        "en": "What to bring",
+        "label_en": "What to bring",
+        "group_en": "What to bring",
+        "alt_en": ""
+      },
+      {
+        "selector": "main > article:nth-of-type(1) > section:nth-of-type(1) > p:nth-of-type(1)",
+        "textIndex": 0,
+        "kind": "text",
+        "lt": "Bring a small gift for your child (about $10) and a dish to share. Wear something festive!",
+        "group_lt": "What to bring",
+        "label_lt": "Bring a small gift for your child (about $10) and a dish to share. Wear something festive!",
+        "id": "f5dbf8b05ba9d",
+        "en": "Bring a small gift for your child (about $10) and a dish to share. Wear something festive!",
+        "label_en": "Bring a small gift for your child (about $10) and a dish to share. Wear something festive!",
+        "group_en": "What to bring",
         "alt_en": ""
       },
       {

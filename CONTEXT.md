@@ -1,6 +1,6 @@
 # SF Genys project context
 
-Last updated: 2026-12-08 Pacific. Read this at the start of each session; update it after every task as required by AGENTS.md.
+Last updated: 2026-12-10 Pacific. Read this at the start of each session; update it after every task as required by AGENTS.md.
 
 ## Project and workflow
 
@@ -78,7 +78,7 @@ Last updated: 2026-12-08 Pacific. Read this at the start of each session; update
 - The Facebook section shows the Baltic Christmas Fair, the fall celebration photo post, and the `Statera` book presentation video in publication order. The December 19 winter celebration and its approved poster are in School News, not duplicated in the Facebook section. The homepage links directly to the school announcement; the original public Facebook event is only a secondary link.
 - Both news surfaces read `data/site-data.json`: repository-managed school announcements use `news` with `includeWithCms: true`; selected Facebook posts use `facebookNews`. The home page picks the newest update by publication date, not a future event date. The historical archive is still separate.
 - No automatic sync from Facebook or copied student media. The fall celebration photos use the original public Facebook post embed; all other Facebook content is linked.
-- The winter celebration remains in School News and in the home feature while newest. Both “Read more” links lead to its bilingual article with readable event details. Clicking the poster or its full-size link opens the original JPEG. The School News heading no longer shows the manual-update label.
+- The winter celebration remains in School News and in the home feature while newest. Both “Read more” links lead to its bilingual article with readable event details. Selecting EN on the website switches the homepage, School News and article posters (including their full-size links) to the English art; LT still uses the original JPEG. The English article includes the address, program and what to bring as readable HTML. The School News heading no longer shows the manual-update label.
 - Validated the card layout at 1365 and 390 pixels, the language switch, navigation targets, no Facebook requests before clicks, and all 17 existing tests.
 - Check the GitHub commit and the public Naujienos page independently to confirm publication.
 
@@ -105,7 +105,7 @@ Last updated: 2026-12-08 Pacific. Read this at the start of each session; update
 
 ## Remaining work / next-session cautions
 
-- No requested implementation work remains in this task. Teacher and table interactions passed browser checks at 1365px and 390px, LT/EN, owner/editor, legacy edit migration, private drafts and keyboard focus. All 17 regression tests passed; 123 export inline scripts parsed without errors.
+- Teacher and table interactions passed browser checks at 1365px and 390px, LT/EN, owner/editor, legacy edit migration, private drafts and keyboard focus. All 17 regression tests passed; 123 export inline scripts parsed without errors.
 - The next session should read this document first and verify the current Git/deployment state. No extra Supabase migration is required for the new structured schedule tables.
 - Actual live Supabase RLS and rate-limit concurrency auditing remains unperformed; do not confuse mocked permission checks with live database verification.
 - Do not add goals, schedule automations or send external messages unless explicitly requested.
