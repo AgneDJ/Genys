@@ -109,3 +109,10 @@ Last updated: 2026-12-10 Pacific. Read this at the start of each session; update
 - The next session should read this document first and verify the current Git/deployment state. No extra Supabase migration is required for the new structured schedule tables.
 - Actual live Supabase RLS and rate-limit concurrency auditing remains unperformed; do not confuse mocked permission checks with live database verification.
 - Do not add goals, schedule automations or send external messages unless explicitly requested.
+
+## About, activity and news content classification
+
+- “Apie mus” now keeps school identity, community, and contact information only.
+- Age-based learning opportunities are placed on “Veikla”.
+- Historical school posts, Advent, holiday, and archival event material is linked to or kept in the Naujienų archyvas rather than displayed on “Apie mus”.
+- The legacy imported archive block on “Apie mus” is hidden and superseded by the archive link.
