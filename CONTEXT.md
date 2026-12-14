@@ -1,6 +1,6 @@
 # SF Genys project context
 
-Last updated: 2026-12-10 Pacific. Read this at the start of each session; update it after every task as required by AGENTS.md.
+Last updated: 2026-12-14 Pacific. Read this at the start of each session; update it after every task as required by AGENTS.md.
 
 ## Project and workflow
 
@@ -116,3 +116,11 @@ Last updated: 2026-12-10 Pacific. Read this at the start of each session; update
 - Age-based learning opportunities are placed on “Veikla”.
 - Historical school posts, Advent, holiday, and archival event material is linked to or kept in the Naujienų archyvas rather than displayed on “Apie mus”.
 - The legacy imported archive block on “Apie mus” is hidden and superseded by the archive link.
+
+
+## Google Sites navigation and public-content alignment
+
+- Keep the existing custom-site typography, color palette, logo, and layouts. The primary menus now follow the Google Sites draft: Pradžia, Apie mus, Naujienos, Veikla, Klasės, Tėvams, Pedagogams, Partneriai, Kontaktai. News, Activities, and Classes open directly; their internal links surface relevant archives, events, or class sections. LT/EN keeps the chosen language across pages using existing local storage.
+- The Classes page has seven bilingual tabs and current Saturday class details. Legacy named student profiles, class photos, old meeting credentials, and unverified embedded files are not copied into the new class panels. New public class CMS field keys keep legacy panel overrides from applying. Išleistuvės is linked from Veikla.
+- The family calendar points to the family tab in the 2026–2027 workbook; sharing permissions are unchanged. Staff calendar and attendance permissions, code, and data were not modified. 2026–2027 registration announcements are marked archived and families are directed to the school for the current form.
+- Existing illustrated stories retain their media. The locally mirrored autumn photo shows the refreshments rather than identifiable students. There is no automatic cross-site syncing. The custom-site changes passed all 23 regression tests and desktop/mobile navigation checks; confirm production separately after pushing.

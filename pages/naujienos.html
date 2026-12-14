@@ -6,15 +6,15 @@
     <title>Naujienos | SF Genys</title>
     <link rel="stylesheet" href="article.css?v=nav-20261209-3" />
   </head>
-  <body>
+  <body data-title-en="News | SF Genys">
     <main class="page">
       <header class="top">
         <a class="brand" href="../index.html"><b>G</b>SF „Genys“</a>
         <a class="back" href="../index.html">← Į pradžią</a>
       </header>
       <article class="article news-page" lang="lt">
-        <p class="eyebrow">NAUJIENOS</p>
-        <h1>Kas vyksta „Genyje“</h1>
+        <p class="eyebrow" data-en="NEWS">NAUJIENOS</p>
+        <h1 data-en="News and Events">Naujienos ir įvykiai</h1>
         <p>
           Naujausi pranešimai, renginiai ir bendruomenės akimirkos iš mūsų
           mokyklos.
@@ -23,9 +23,10 @@
         <section class="local-news" aria-labelledby="local-news-heading">
           <div class="local-news-heading">
             <div>
-              <span class="eyebrow">MOKYKLOS NAUJIENOS</span>
-              <h2 id="local-news-heading">Naujienos iš „Genio“</h2>
+              <span class="eyebrow" data-en="SCHOOL NEWS">MOKYKLOS NAUJIENOS</span>
+              <h2 id="local-news-heading" data-en="News from Genys">Naujienos iš „Genio“</h2>
             </div>
+            <a class="contact-link" href="renginiai.html" data-en="Upcoming and past events →">Artimiausi ir praėję renginiai →</a>
           </div>
           <!-- Naujienas pridėkite data/site-data.json sąrašo pradžioje: naujausios pirmos. -->
           <div class="local-news-grid" data-news-list="latest">
@@ -83,11 +84,6 @@
               >
             </article>
           </div>
-          <p>
-            <a href="naujienos-archyvas.html"
-              >Mokyklos pranešimų ir nuotraukų archyvas →</a
-            >
-          </p>
         </section>
 
         <article class="local-news facebook-news" aria-labelledby="facebook-news-heading">
@@ -107,9 +103,10 @@
             </article>
           </div>
         </article>
+        <p><a class="back" href="naujienos-archyvas.html" data-en="News Archive →">Archyvas →</a></p>
       </article>
     </main>
-    <script src="site-nav.js?v=nav-20261209-3" defer></script>
+    <script src="site-nav.js?v=nav-20261214-1" defer></script>
     <script src="localized-poster.js" defer></script>
     <script src="../data/content-client.js" defer></script>
     <script src="news-list.js" defer></script>

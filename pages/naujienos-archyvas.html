@@ -7,11 +7,11 @@
     <link rel="stylesheet" href="article.css?v=nav-20261209-3" />
     <link rel="stylesheet" href="source-content.css" />
   </head>
-  <body>
+  <body data-title-en="News Archive | SF Genys">
     <main class="page">
       <article class="article">
         <p class="eyebrow" id="date">NAUJIENŲ ARCHYVAS</p>
-        <h1 id="title">Naujienų archyvas</h1>
+        <h1 id="title" data-en="News Archive">Naujienų archyvas</h1>
         <figure class="article-image">
           <img
             src="../pages/Mokytojai/mokytojos.png"
@@ -30,6 +30,7 @@
           <h2 id="older-news-heading">Ankstesnės naujienos iš „Genio“</h2>
           <div class="local-news-grid" data-news-list="archive"></div>
         </section>
+        <section class="source-section" id="mokslo-metu-pabaiga"><h2 data-en="End-of-Year Celebrations">Mokslo metų pabaigos šventės</h2><p data-en="Congratulations to students, teachers, and families on finishing the school year. Past Genys celebrations and student achievements are part of our school history.">Sveikiname mokinius, mokytojus ir šeimas su mokslo metų pabaiga. Ankstesni „Genio“ metų pabaigos įrašai ir mokinių pasiekimai priklauso mokyklos istorijai.</p><p><a class="back" href="apie-mus/isleistuves.html" data-en="Graduation →">Išleistuvės →</a></p><p><a class="back" href="apie-mus/veiklos-archyvas.html" data-en="Activities archive →">Veiklos archyvas →</a></p></section>
         <section class="source-section" id="mokyklos-archyvas">
           <h2>Mokyklos pranešimų archyvas</h2>
           <p>
@@ -681,7 +682,7 @@
       document.querySelector("#date").textContent =
         q.get("date") || "NAUJIENŲ ARCHYVAS";
     </script>
-    <script src="site-nav.js?v=nav-20261209-3" defer></script>
+    <script src="site-nav.js?v=nav-20261214-1" defer></script>
     <script src="../data/content-client.js" defer></script>
     <script src="news-list.js" defer></script>
     <script src="../data/content-sections.js" defer></script>

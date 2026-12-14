@@ -4,7 +4,7 @@ const fs=require('node:fs/promises'), path=require('node:path'), http=require('n
 const root=path.resolve(__dirname,'..');
 async function run() {
   let playwright;
-  try { playwright=require('playwright'); } catch { playwright=require(path.join(process.env.USERPROFILE,'.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright')); }
+  try { playwright=require('playwright'); } catch { playwright=require(path.join(process.env.USERPROFILE||process.env.HOME,'.cache/codex-runtimes/codex-primary-runtime/dependencies/node/node_modules/playwright')); }
   let previousCatalog=[];
   try { const existing=await fs.readFile(path.join(root,'data/section-catalog.js'),'utf8'); const marker='window.SectionCatalog = '; previousCatalog=JSON.parse(existing.slice(existing.indexOf(marker)+marker.length).trim().replace(/;$/, '')); } catch {}
   const files=[];
@@ -12,7 +12,8 @@ async function run() {
   files.push('index.html');await walk('pages');await walk('articles');
   const server=http.createServer(async(req,res)=>{try{const url=new URL(req.url,'http://localhost');let target=path.resolve(root,'.'+decodeURIComponent(url.pathname));if(!target.startsWith(root+path.sep))throw Error('Invalid path');if(url.pathname.endsWith('/'))target=path.join(target,'index.html');const content=await fs.readFile(target);res.setHeader('Content-Type',target.endsWith('.js')?'text/javascript':target.endsWith('.json')?'application/json':target.endsWith('.css')?'text/css':target.endsWith('.png')?'image/png':'text/html');res.end(content);}catch{res.statusCode=404;res.end();}});
   await new Promise(r=>server.listen(0,'127.0.0.1',r));const base='http://127.0.0.1:'+server.address().port;
-  const browser=await playwright.chromium.launch({headless:true,...(process.platform==='win32'?{executablePath:'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe'}:{})});
+  const executablePath=process.env.GENYS_CHROMIUM_EXECUTABLE_PATH||(process.platform==='win32'?'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe':undefined);
+  const browser=await playwright.chromium.launch({headless:true,...(executablePath?{executablePath}:{})});
   try {
     const page=await browser.newPage();await page.route('https://**/*',route=>route.abort());await page.route('**/api/content-config',route=>route.fulfill({json:{configured:false}}));
     // Ensure previously saved CMS changes are not included in static defaults.
@@ -49,7 +50,10 @@ async function run() {
       };
       const lt=await page.evaluate(capture);
       const enButton=page.locator('[data-lang=en]').first();if(await enButton.count())await enButton.click();await page.waitForTimeout(30);const en=await page.evaluate(capture);const enMap=new Map(en.fields.map(field=>[field.key,field]));
-      const previousPage=previousCatalog.find(entry=>entry.page===file);
+      const publicClasses=file==='pages/apie-mus/klases.html';
+      // Do not apply overrides intended for the legacy class panels to the public class summaries.
+      const idPrefix=publicClasses?'public-classes-20261214|':'';
+      const previousPage=publicClasses?null:previousCatalog.find(entry=>entry.page===file);
       const preservedImages=new Map();
       for (const field of lt.fields.filter(item=>item.kind==='image')) {
         const matches=(previousPage?.fields||[]).filter(item=>item.kind==='image'&&item.url===field.url);
@@ -58,8 +62,8 @@ async function run() {
       const reservedIds=new Set(preservedImages.values()),assignedIds=new Set();
       const idFor=field=>{
         const preserved=preservedImages.get(field.key);
-        let id=preserved||'f'+crypto.createHash('sha256').update(field.key).digest('hex').slice(0,12);
-        for(let salt=0;!preserved&&(reservedIds.has(id)||assignedIds.has(id));salt++)id='f'+crypto.createHash('sha256').update(field.key+'|new|'+salt).digest('hex').slice(0,12);
+        let id=preserved||'f'+crypto.createHash('sha256').update(idPrefix+field.key).digest('hex').slice(0,12);
+        for(let salt=0;!preserved&&(reservedIds.has(id)||assignedIds.has(id));salt++)id='f'+crypto.createHash('sha256').update(idPrefix+field.key+'|new|'+salt).digest('hex').slice(0,12);
         if(assignedIds.has(id))throw new Error('Duplicate field ID on '+file+': '+id);
         assignedIds.add(id);return id;
       };
