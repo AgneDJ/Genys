@@ -1,90 +1,33 @@
 <!doctype html>
 <html lang="lt">
   <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <meta name="robots" content="noindex, nofollow" />
-    <title>SF Genys | Atvykimo registras</title>
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap" rel="stylesheet" />
-    <link rel="stylesheet" href="checkin.css" />
-    <link rel="stylesheet" href="pin-screen.css" />
-    <style>#signature-canvas { z-index: 1; }.checkin-language{display:flex;gap:4px;padding:3px;border-radius:999px;background:#edf2ff}.checkin-language button{border:0;border-radius:99px;background:transparent;color:#476082;padding:6px 9px;font:700 .67rem 'DM Sans';cursor:pointer}.checkin-language button.active{background:#fff;color:#316ed4;box-shadow:0 1px 5px #4c66942b}.guardian-label{margin:0 -0px -10px;color:#354665;font-size:.79rem;font-weight:700}</style>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="robots" content="noindex, nofollow">
+    <meta name="referrer" content="no-referrer">
+    <title>Lankomumo registracija | SF Genys</title>
+    <link rel="stylesheet" href="./checkin.css?v=20261214">
+    <script src="./language.js?v=20261214" defer></script>
   </head>
   <body>
     <main class="checkin-page">
-      <section class="checkin-card" aria-live="polite">
+      <section class="checkin-card" aria-labelledby="attendance-title">
         <header class="checkin-brand">
-          <img src="../assets/logo.png" alt="SF Genys" />
-          <span id="brand-title">Registracija</span>
-          <div class="checkin-language" aria-label="Kalba / Language"><button class="active" type="button" data-language="lt">LT</button><button type="button" data-language="en">EN</button></div>
-        </header>
-        <a id="checkin-home" class="checkin-home" href="../index.html">← Pradžia</a>
-
-        <div id="invalid-access" class="access-message" hidden>
-          <span class="lock-icon">⌁</span>
-          <h1 id="access-title">Privatus mokyklos registras</h1>
-          <p id="access-copy">Norėdami atidaryti šį puslapį, nuskenuokite atspausdintą mokyklos QR kodą.</p>
-        </div>
-
-        <div id="pin-screen" hidden>
-          <p id="pin-eyebrow" class="eyebrow">TĖVŲ / GLOBĖJŲ PRISIJUNGIMAS</p>
-          <h1 id="pin-title" class="school-name">SF <i>Genys</i></h1>
-          <form id="pin-form" novalidate>
-            <label id="pin-label" for="family-pin">Įveskite mokyklos suteiktą PIN kodą:</label>
-            <input id="family-pin" name="pin" inputmode="numeric" autocomplete="one-time-code" maxlength="4" pattern="[0-9]{4}" placeholder="••••" required />
-            <p id="pin-error" class="form-error" role="alert"></p>
-            <button id="pin-continue" class="primary-button" type="submit">Tęsti <span>→</span></button>
-          </form>
-          <p id="pin-help" class="help-text">Reikia pagalbos? Kreipkitės į mokyklos darbuotoją.</p>
-        </div>
-
-        <div id="register-screen" hidden>
-          <div class="register-heading">
-            <div><p id="register-eyebrow" class="eyebrow">SF GENYS · LANKOMUMAS</p></div>
-            <time id="current-date"></time>
+          <a href="../index.html" class="brand-link">
+            <img src="../assets/logo.png" alt="" width="40" height="40">
+            <span>SF „Genys“</span>
+          </a>
+          <div class="checkin-language" role="group" aria-label="Kalba / Language">
+            <button type="button" data-language="lt" aria-pressed="true">LT</button>
+            <button type="button" data-language="en" aria-pressed="false">EN</button>
           </div>
-          <form id="attendance-form" novalidate>
-            <fieldset class="action-choices" aria-label="Pasirinkite veiksmą">
-              <label><input type="radio" name="action" value="DROP OFF" checked /><span><b>↓</b> <em id="drop-label">Atvykimas</em></span></label>
-              <label><input type="radio" name="action" value="PICK UP" /><span><b>↑</b> <em id="pickup-label">Išvykimas</em></span></label>
-            </fieldset>
-            <label id="class-label" for="school-class">Klasė</label>
-            <select id="school-class" name="schoolClass" required>
-              <option id="class-placeholder" value="" selected disabled>Pasirinkite klasę</option>
-            </select>
-            <label id="child-label" for="child">Vaikas</label>
-            <select id="child" name="child" required disabled>
-              <option id="child-placeholder" value="" selected disabled>Pasirinkite vaiko vardą</option>
-            </select>
-            <p id="guardian-label" class="guardian-label">Pasiėmė:</p>
-            <div class="name-grid">
-              <label for="guardian-first"><span id="guardian-first-label">Vardas</span><input id="guardian-first" name="guardianFirst" autocomplete="given-name" required /></label>
-              <label for="guardian-last"><span id="guardian-last-label">Pavardė</span><input id="guardian-last" name="guardianLast" autocomplete="family-name" required /></label>
-            </div>
-            <div class="signature-label"><label id="signature-label" for="signature-canvas">Parašas</label><button type="button" id="clear-signature">Išvalyti</button></div>
-            <div class="signature-wrap"><canvas id="signature-canvas" aria-label="Pasirašykite pirštu arba pele"></canvas><span id="signature-hint">Pasirašykite čia</span></div>
-            <p id="signature-error" class="form-error" role="alert"></p>
-            <button id="confirm-attendance" class="primary-button" type="submit">Patvirtinti: <span id="submit-action">atvykimą</span> <span>→</span></button>
-          </form>
-          <button id="end-session" class="text-button" type="button">Baigti saugų seansą</button>
-        </div>
-
-        <div id="success-screen" class="success-screen" hidden>
-          <div class="success-icon">✓</div>
-          <p id="saved-eyebrow" class="eyebrow">ĮRAŠAS IŠSAUGOTAS</p>
-          <h1 id="success-child"></h1>
-          <p id="success-detail" class="screen-copy"></p>
-          <button id="new-entry" class="primary-button" type="button">Naujas įrašas <span>→</span></button>
-          <button id="finish-session" class="text-button" type="button">Baigti</button>
-        </div>
+        </header>
+        <h1 id="attendance-title" data-en="Attendance">Lankomumo registracija</h1>
+        <p data-en="In the form, choose the class and student, then record a drop-off or pickup and sign. No PIN needed.">Formoje pasirinkite klasę ir vaiko vardą bei pavardę, pažymėkite atvykimą arba išvykimą ir pasirašykite. PIN kodo nereikia.</p>
+        <a class="primary-button" href="https://script.google.com/macros/s/AKfycbzGuojcAkP8k0oVL17O0Q4ytut1Lhy7Z5ZMktJGIeeH_v0SEmwibPBBpmHb-6U4THZfpA/exec" rel="noreferrer" data-en="Open attendance form →">Atidaryti lankomumo formą →</a>
+        <p class="privacy-note" data-en="This form is still in testing. Only the Google account authorized by the school can open it.">Forma dar bandoma. Ją gali atidaryti tik mokyklos įgaliota „Google“ paskyra.</p>
+        <a class="checkin-home" href="../pages/tevams/index.html" data-en="← For Parents">← Tėvams</a>
       </section>
-      <p id="privacy-note" class="privacy-note">Skirta tik mokyklos lankomumo apskaitai. Nesidalykite QR kodu ar PIN kodu.</p>
     </main>
-    <iframe name="attendance-receiver" title="Attendance submission receiver" hidden></iframe>
-    <script src="Vaiku_sarasas.js?v=b783d73edf"></script>
-    <script src="config.js?v=d6a50254bd"></script>
-    <script src="checkin.js?v=1ae33614fa"></script>
   </body>
 </html>

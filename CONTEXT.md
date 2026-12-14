@@ -26,17 +26,13 @@ Last updated: 2026-12-14 Pacific. Read this at the start of each session; update
 - Removed public footer Prisijungti links. Admin is accessed directly at https://genys.agne.dev/admin/.
 - Contacts button opens https://m.me/sfgenys, a Messenger conversation. Former local chat form was removed; no inbox API or embedded Messenger widget is implemented.
 
-## Attendance: working live
+## Attendance: no-PIN form, restricted test access
 
-- Form: https://genys.agne.dev/checkin/?access=sf-genys-entry&fresh=1. LT/EN Home buttons exist.
-- Frontend files: checkin/index.html, config.js, checkin.js, Vaiku_sarasas.js. Version query hashes prevent stale browser scripts.
-- Children have four-digit PINs, including leading zeroes. Miles is listed in K/TK/preschool class; PIN-based class/child selection implemented. Do not copy private PIN rosters into this context file.
-- Receiver source: checkin/google-apps-script/Code.gs; identical copyable attendance-receiver.txt. Spreadsheet ID is configured for Lankomumas/Attendance: 1T-T-EPUCfzy0hWExJkW3UJ2Z4J9inFyVO74LiydEbW0.
-- Current endpoint: https://script.google.com/macros/s/AKfycbyuXcQXsZi_wQDs5ggaX_CJ0PpWKbwY_YFbdX2nq0djvZfBK2KIWlSDWuIpcC2Ffxr3/exec.
-- User confirmed attendance works after a new Apps Script deployment and endpoint update. Earlier endpoint ending AKfycbxuDUc... is obsolete.
-- Receiver writes class-named worksheets, signature image in column 7; four-digit PIN validation, locking and short-lived UUID receipt confirmation. Website must not say saved until matching Google receipt confirms the write.
-- Apps Script edits require updating a deployed version. checkConnection tests editor code, not the deployed web app. A new deployment requires a new endpoint in checkin/config.js, new config hash, export rebuild and site deployment.
-- Git changes do not update Apps Script itself. Do not submit real attendance during automated tests.
+- The custom site’s /checkin/ route and the For Parents attendance button open the existing restricted Google Apps Script form. Old printed QR addresses still reach /checkin/; query parameters do not grant access. No Google Sites drafts or Apps Script permissions were changed.
+- An authorized Google account opens the form without a school PIN. The form has class and class-dependent student dropdowns, arrival/departure, guardian details and signature. The Google form is still a test deployment; do not assume access for all families. Never use real attendance entries for automated tests.
+- The public wrapper does not fetch or include the roster or accept attendance data. The old static PIN assets were removed from the active source, and the old offline check-in snapshot now points to the new public doorway. Historical Git commits and previous hosting deployments were not rewritten or purged.
+- checkin/google-apps-script/ contains legacy receiver source for reference only; it is not used by the current website and is not included in the Vercel deployment. Its remote deployment was not modified.
+- Verification: signed-out Google access redirects to sign-in; in the existing authorized browser, the student dropdown enables after choosing a class. Nothing was submitted and attendance records were untouched.
 
 ## Supabase content editor
 
