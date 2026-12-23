@@ -14,7 +14,8 @@
       href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=nav-20261209-3" />
+    <link rel="stylesheet" href="styles.css?v=a11y-20261223-7" />
+    <link rel="stylesheet" href="pages/accessibility.css?v=a11y-20261223-2" />
   </head>
   <body>
     <header class="header shell">
@@ -30,8 +31,8 @@
       >
         ☰
       </button>
-      <nav id="main-nav">
-        <a class="active" data-nav="home" href="#home">Pradžia</a>
+      <nav id="main-nav" aria-label="Pagrindinė navigacija / Primary navigation">
+        <a class="active" aria-current="page" data-nav="home" href="#home">Pradžia</a>
         <details name="primary-navigation"><summary data-nav="about">Apie mus</summary><div class="nav-menu"><a data-nav="about-overview" href="pages/apie-mus/index.html">Apie mus – apžvalga</a><a data-nav="director" href="pages/apie-mus/vadoves-zodis.html">Vadovės žodis</a><a data-nav="mission" href="pages/apie-mus/misija-ir-tikslai.html">Misija ir tikslai</a><a data-nav="teachers" href="pages/apie-mus/mokytojai.html">Mokytojai</a><a data-nav="press" href="pages/apie-mus/mokykla-spaudoje.html">Mokykla spaudoje</a></div></details>
         <a data-nav="news" href="pages/naujienos.html">Naujienos</a>
         <a data-nav="activities" href="pages/apie-mus/veikla.html">Veikla</a>
@@ -41,16 +42,16 @@
         <details name="primary-navigation"><summary data-nav="partners">Partneriai</summary><div class="nav-menu"><a data-nav="partners-overview" href="pages/partneriams.html">Partneriai ir rėmėjai</a><a data-nav="fundraising" href="pages/partneriams.html#parama">Parama</a></div></details>
         <a data-nav="contacts" href="pages/kontaktai.html">Kontaktai</a>
       </nav>
-      <div class="language-switch" aria-label="Kalba">
-        <button class="active" data-lang="lt">LT</button
-        ><button data-lang="en">EN</button>
+      <div class="language-switch" role="group" aria-label="Kalba / Language">
+        <button type="button" class="active" data-lang="lt" aria-pressed="true">LT</button
+        ><button type="button" data-lang="en" aria-pressed="false">EN</button>
       </div>
       <!-- REGISTRATION BUTTON TEMPORARILY DISABLED
       <a class="portal-btn" href="pages/registracija.html">Registracija <span>→</span></a>
       -->
     </header>
 
-    <main>
+    <main id="main-content">
       <section id="home" class="hero">
         <div class="shell hero-inner">
           <div class="hero-copy">
@@ -152,7 +153,7 @@
             <p class="eyebrow">AKIMIRKOS</p>
             <h2>Gyvenimas mokykloje</h2>
           </div>
-          <button class="text-link gallery-open">
+          <button class="text-link gallery-open" type="button">
             Atidaryti galeriją <span>↗</span>
           </button>
         </div>
@@ -242,12 +243,13 @@
         </div>
       </div>
     </footer>
-    <dialog id="gallery-modal">
-      <button class="close-modal" aria-label="Uždaryti">×</button
-      ><img alt="Galerijos nuotrauka" />
-      <p></p>
+    <dialog id="gallery-modal" aria-labelledby="gallery-modal-caption">
+      <button class="close-modal" type="button" aria-label="Uždaryti">×</button
+      ><img alt="" />
+      <p id="gallery-modal-caption"></p>
     </dialog>
     <script src="data/content-client.js" defer></script>
-    <script src="app.js?v=nav-20261214-1" defer></script>
+    <script src="app.js?v=a11y-20261223-2" defer></script>
+    <script src="pages/accessibility.js?v=a11y-20261223-2" defer></script>
   <script src="data/content-sections.js" defer></script></body>
 </html>

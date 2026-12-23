@@ -142,10 +142,10 @@ function render(data) {
   };
   const url = (value) =>
     window.SiteContent?.imageURL(value) || "pages/naujienos.html";
-  const image = (source, title) => {
+  const image = (source, alt = "") => {
     const img = node("img");
     img.src = url(source);
-    img.alt = title || "";
+    img.alt = alt;
     img.loading = "lazy";
     return img;
   };
@@ -180,7 +180,7 @@ function render(data) {
         posterLink.href = url(n.image);
         copy.append(posterLink);
       }
-      const cover = image(n.image || "assets/sf-genys-community.png", n.imageAlt || n.title);
+      const cover = image(n.image || "assets/sf-genys-community.png", n.imageAlt || "");
       if (hasPoster) {
         const posterCover = node("a", undefined, "news-poster-cover");
         posterCover.href = url(n.image);
@@ -206,7 +206,7 @@ function render(data) {
         const card = node("a", undefined, "news-preview-card");
         card.href = url(n.link);
         card.append(
-          image(n.image || images[i] || images[0], n.imageAlt || n.title),
+          image(n.image || images[i] || images[0], n.imageAlt || ""),
           node("span", n.category),
           node("b", n.title),
           node("small", n.text),
@@ -220,12 +220,18 @@ function render(data) {
     ...data.gallery.map((g, i) => {
       const button = node("button", undefined, "gallery-item item-" + (i + 1));
       button.type = "button";
+      button.setAttribute(
+        "aria-label",
+        (en ? "Open gallery image: " : "Atverti galerijos nuotrauką: ") + g.title,
+      );
       button.style.setProperty(
         "--pos",
         /^\d{1,3}% \d{1,3}%$/.test(g.position) ? g.position : "50% 50%",
       );
       const src = g.image || "assets/sf-genys-community.png";
-      button.append(image(src, g.title), node("span", g.title), node("b", "↗"));
+      const indicator = node("b", "↗");
+      indicator.setAttribute("aria-hidden", "true");
+      button.append(image(src, ""), node("span", g.title), indicator);
       button.addEventListener("click", () => openGallery(g.title, src));
       return button;
     }),
@@ -258,7 +264,7 @@ async function loadTeachers() {
     target.innerHTML = data.teachers
       .map(
         (teacher) =>
-          `<a class="teacher-profile" href="${teacher.article}"><span class="teacher-initial">${teacher.name.charAt(0)}</span><span><b>${teacher.name}</b><span>${teacher.role}</span></span></a>`,
+          `<a class="teacher-profile" href="${teacher.article}"><span class="teacher-initial" aria-hidden="true">${teacher.name.charAt(0)}</span><span><b>${teacher.name}</b><span>${teacher.role}</span></span></a>`,
       )
       .join("");
     document.dispatchEvent(new CustomEvent("sf-genys-content-ready"));
@@ -270,7 +276,7 @@ function openGallery(title, image) {
   const modal = document.querySelector("#gallery-modal");
   modal.querySelector("p").textContent = title;
   modal.querySelector("img").src = image || "assets/sf-genys-community.png";
-  modal.querySelector("img").alt = title || "";
+  modal.querySelector("img").alt = "";
   modal.showModal();
 }
 document
@@ -316,8 +322,12 @@ document.querySelectorAll("#main-nav a").forEach((link) =>
   link.addEventListener("click", () => {
     document
       .querySelectorAll("#main-nav a")
-      .forEach((a) => a.classList.remove("active"));
+      .forEach((a) => {
+        a.classList.remove("active");
+        a.removeAttribute("aria-current");
+      });
     link.classList.add("active");
+    link.setAttribute("aria-current", "page");
     closeMenu();
   }),
 );
@@ -468,7 +478,18 @@ document.querySelectorAll("[data-lang]").forEach((button) =>
     closeMenu();
     document
       .querySelectorAll("[data-lang]")
-      .forEach((item) => item.classList.toggle("active", item === button));
+      .forEach((item) => {
+        const selected = item === button;
+        item.classList.toggle("active", selected);
+        item.setAttribute("aria-pressed", String(selected));
+      });
+    const galleryClose = document.querySelector(".close-modal");
+    if (galleryClose) {
+      galleryClose.setAttribute(
+        "aria-label",
+        lang === "en" ? "Close gallery" : "Uždaryti galeriją",
+      );
+    }
     if (lang === "en") {
       Object.entries(translations.en).forEach(([selector, value]) => {
         const element = document.querySelector(selector);

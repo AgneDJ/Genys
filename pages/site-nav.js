@@ -2,11 +2,19 @@
   const root = new URL('../', document.currentScript.src).href;
   const link = path => new URL(path, root).href;
 
+  const accessibilityStyles = document.createElement('link');
+  accessibilityStyles.rel = 'stylesheet';
+  accessibilityStyles.href = `${link('pages/accessibility.css')}?v=a11y-20261223-2`;
+  document.head.append(accessibilityStyles);
+  const accessibilityScript = document.createElement('script');
+  accessibilityScript.src = `${link('pages/accessibility.js')}?v=a11y-20261223-2`;
+  document.head.append(accessibilityScript);
+
   document.body.insertAdjacentHTML('afterbegin', `
     <header class="site-nav">
       <a href="${link('index.html')}" class="brand" aria-label="SF Genys pradžia"><img class="brand-logo" src="${link('assets/logo.png')}" alt="SF Genys"></a>
       <button type="button" class="menu-btn" aria-label="Atidaryti meniu" aria-expanded="false" aria-controls="main-nav">☰</button>
-      <nav id="main-nav" class="main-nav">
+      <nav id="main-nav" class="main-nav" aria-label="Pagrindinė navigacija / Primary navigation">
         <a data-nav="home" href="${link('index.html')}">Pradžia</a>
         <details name="primary-navigation"><summary data-nav="about">Apie mus</summary><div class="nav-menu"><a data-nav="about-overview" href="${link('pages/apie-mus/index.html')}">Apie mus – apžvalga</a><a data-nav="director" href="${link('pages/apie-mus/vadoves-zodis.html')}">Vadovės žodis</a><a data-nav="mission" href="${link('pages/apie-mus/misija-ir-tikslai.html')}">Misija ir tikslai</a><a data-nav="teachers" href="${link('pages/apie-mus/mokytojai.html')}">Mokytojai</a><a data-nav="press" href="${link('pages/apie-mus/mokykla-spaudoje.html')}">Mokykla spaudoje</a></div></details>
         <a data-nav="news" href="${link('pages/naujienos.html')}">Naujienos</a>
@@ -17,7 +25,7 @@
         <details name="primary-navigation"><summary data-nav="partners">Partneriai</summary><div class="nav-menu"><a data-nav="partners-overview" href="${link('pages/partneriams.html')}">Partneriai ir rėmėjai</a><a data-nav="fundraising" href="${link('pages/partneriams.html#parama')}">Parama</a></div></details>
         <a data-nav="contacts" href="${link('pages/kontaktai.html')}">Kontaktai</a>
       </nav>
-      <div class="language-switch" aria-label="Kalba / Language"><button type="button" class="active" data-lang="lt" aria-pressed="true">LT</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
+      <div class="language-switch" role="group" aria-label="Kalba / Language"><button type="button" class="active" data-lang="lt" aria-pressed="true">LT</button><button type="button" data-lang="en" aria-pressed="false">EN</button></div>
       <!-- REGISTRATION BUTTON TEMPORARILY DISABLED
       <a class="portal-btn" href="${link('pages/registracija.html')}">Registracija <span>→</span></a>
       -->
@@ -27,6 +35,15 @@
   const button = document.querySelector('.site-nav .menu-btn');
   const menu = document.querySelector('.site-nav .main-nav');
   const labels = {"home":"Home","about-overview":"About – overview","director":"From the Director","mission":"Mission and Goals","teachers":"Teachers","press":"In the Media","news":"News","activities":"Activities","classes":"Classes","parents-overview":"Parent Information","calendar":"Calendar","registration":"Registration","committee":"Parent Committee","items":"School Merchandise","family-links":"Family Resources","tuition":"Tuition","wishlist":"Amazon Wish List","duties":"Volunteer Duties","calendar-archive":"Calendar Archive","educators-overview":"Teacher Information","educator-links":"Teacher Resources","partners-overview":"Partners and Supporters","fundraising":"Fundraising","contacts":"Contact","about":"About","parents":"For Parents","educators":"For Teachers","partners":"Partners"};
+  const pagePath = path => path.endsWith('/') ? `${path}index.html` : path;
+  const currentPath = pagePath(window.location.pathname);
+  for (const item of menu.querySelectorAll('a')) {
+    const target = new URL(item.href);
+    if (!target.hash && pagePath(target.pathname) === currentPath) {
+      item.classList.add('active');
+      item.setAttribute('aria-current', 'page');
+    }
+  }
   const lithuanian = new Map([...menu.querySelectorAll('[data-nav]')].map(node => [node, node.textContent]));
   const bilingual = new Map([...document.querySelectorAll('[data-en]')].map(node => [node, node.textContent]));
   const lithuanianTitle = document.title;
@@ -76,7 +93,15 @@
     button.setAttribute('aria-expanded', 'true');
     button.setAttribute('aria-label', language === 'en' ? 'Close menu' : 'Uždaryti meniu');
   });
-  menu.querySelectorAll('a').forEach(item => item.addEventListener('click', closeMenu));
+  menu.querySelectorAll('a').forEach(item => item.addEventListener('click', () => {
+    menu.querySelectorAll('a').forEach(link => {
+      link.classList.remove('active');
+      link.removeAttribute('aria-current');
+    });
+    item.classList.add('active');
+    item.setAttribute('aria-current', 'page');
+    closeMenu();
+  }));
   document.addEventListener('click', event => {
     if (!menu.contains(event.target) && !button.contains(event.target)) closeMenu();
   });
