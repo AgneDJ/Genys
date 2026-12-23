@@ -4,11 +4,18 @@
 
   const accessibilityStyles = document.createElement('link');
   accessibilityStyles.rel = 'stylesheet';
-  accessibilityStyles.href = `${link('pages/accessibility.css')}?v=a11y-20261223-2`;
+  accessibilityStyles.href = `${link('pages/accessibility.css')}?v=a11y-20261223-3`;
   document.head.append(accessibilityStyles);
   const accessibilityScript = document.createElement('script');
-  accessibilityScript.src = `${link('pages/accessibility.js')}?v=a11y-20261223-2`;
-  document.head.append(accessibilityScript);
+  accessibilityScript.src = `${link('pages/accessibility.js')}?v=a11y-20261223-3`;
+  const readAloudScript = document.createElement('script');
+  readAloudScript.src = `${link('pages/read-aloud.js')}?v=a11y-20261223-1`;
+  readAloudScript.onload = () => document.head.append(accessibilityScript);
+  readAloudScript.onerror = () => {
+    console.error('SF Genys read-aloud module could not be loaded.');
+    document.head.append(accessibilityScript);
+  };
+  document.head.append(readAloudScript);
 
   document.body.insertAdjacentHTML('afterbegin', `
     <header class="site-nav">

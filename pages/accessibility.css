@@ -183,6 +183,55 @@ nav a.active {
   font-weight: 600;
 }
 
+.accessibility-read-aloud {
+  margin-top: 20px;
+  padding: 14px;
+  border: 1px solid #52617a;
+  border-radius: 10px;
+}
+
+.accessibility-read-aloud h3 {
+  margin: 0;
+  font: 700 1.08rem/1.35 system-ui, sans-serif;
+}
+
+.accessibility-read-aloud [data-read-aloud-note] {
+  color: #35445c;
+  font-size: .88rem;
+}
+
+.read-aloud-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+}
+
+.read-aloud-controls button {
+  min-height: 44px;
+  padding: 9px 12px;
+  border: 2px solid #174993;
+  border-radius: 8px;
+  background: #fff;
+  color: #174993;
+  font: 700 .9rem/1.3 system-ui, sans-serif;
+  text-decoration: underline;
+  text-underline-offset: .15em;
+  cursor: pointer;
+}
+
+.read-aloud-controls button:disabled {
+  cursor: not-allowed;
+  opacity: .65;
+}
+
+.accessibility-read-aloud .read-aloud-status {
+  min-height: 1.4em;
+  margin-bottom: 0;
+  color: #35445c;
+  font-size: .9rem;
+  font-weight: 600;
+}
+
 .accessibility-actions {
   display: flex;
   flex-wrap: wrap;
@@ -269,8 +318,10 @@ html[data-a11y-contrast="high"] :is(
   .calendar-frame,
   .calendar-bar,
   .accessibility-dialog,
+  .accessibility-read-aloud,
   .accessibility-dialog fieldset,
   .accessibility-close,
+  .read-aloud-controls button,
   .accessibility-actions button,
   .latest-card,
   .news-archive-cta,
@@ -479,7 +530,8 @@ html[data-a11y-contrast="high"] :is(
   .a11y-launcher,
   .language-switch button,
   .language-toggle button,
-  .checkin-language button
+  .checkin-language button,
+  .read-aloud-controls button
 ) {
   border-color: #000;
   background-color: #fff;
@@ -509,6 +561,11 @@ html[data-a11y-contrast="high"] .accessibility-dialog input[type="checkbox"] {
 
 html[data-a11y-contrast="high"] .accessibility-dialog .accessibility-motion-note,
 html[data-a11y-contrast="high"] .accessibility-dialog .accessibility-status {
+  color: #000;
+}
+
+html[data-a11y-contrast="high"] .accessibility-read-aloud .read-aloud-status,
+html[data-a11y-contrast="high"] .accessibility-read-aloud [data-read-aloud-note] {
   color: #000;
 }
 
@@ -582,6 +639,7 @@ html[data-a11y-contrast="high"] :where(a, button, input, select, summary, textar
   .a11y-launcher,
   .accessibility-dialog,
   .accessibility-close,
+  .read-aloud-controls button,
   .accessibility-actions button {
     border: 2px solid ButtonText;
     background: Canvas;
