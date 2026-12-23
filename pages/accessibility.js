@@ -31,7 +31,10 @@
   const tools = document.createElement("div");
   tools.className = "a11y-tools";
   tools.innerHTML = `<button class="a11y-launcher" type="button" aria-haspopup="dialog" aria-controls="accessibility-dialog">
-      <span aria-hidden="true">Aa</span><span data-a11y-launcher-label></span>
+      <svg class="a11y-person-icon" aria-hidden="true" focusable="false" viewBox="0 0 24 24">
+        <circle cx="12" cy="4.5" r="2" fill="currentColor"></circle>
+        <path d="M3 9h18M12 7v7m0 0-5 7m5-7 5 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
+      </svg><span data-a11y-launcher-label></span>
     </button>`;
   if (skipLink) skipLink.after(tools);
   else document.body.prepend(tools);

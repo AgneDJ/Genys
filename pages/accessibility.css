@@ -57,9 +57,10 @@ nav a.active {
   cursor: pointer;
 }
 
-.a11y-launcher [aria-hidden="true"] {
-  font-size: 1rem;
-  letter-spacing: -.08em;
+.a11y-person-icon {
+  width: 22px;
+  height: 22px;
+  flex: 0 0 22px;
 }
 
 .accessibility-dialog {
@@ -205,42 +206,291 @@ html[data-a11y-motion="reduced"] :where(*) {
 }
 
 html[data-a11y-contrast="high"] {
-  --ink: #101010;
-  --navy: #101010;
+  color-scheme: light;
+  --ink: #000;
+  --navy: #000;
   --blue: #003b70;
   --cream: #fff;
-  --pale: #eee;
-  --coral: #8b1e16;
-  --muted: #353535;
+  --pale: #f2f2f2;
+  --coral: #761500;
+  --muted: #303030;
 }
 
-html[data-a11y-contrast="high"] .eyebrow:not(.light),
-html[data-a11y-contrast="high"] .registration-facts span,
-html[data-a11y-contrast="high"] .news-meta em,
-html[data-a11y-contrast="high"] .news-meta b,
-html[data-a11y-contrast="high"] .archive-item time {
-  color: #8b1e16;
+html[data-a11y-contrast="high"] body {
+  border-top: 8px solid #ffd400;
+  background: #fff;
+  color: #000;
 }
 
-html[data-a11y-contrast="high"] .eyebrow.light,
-html[data-a11y-contrast="high"] .school-registration .eyebrow,
-html[data-a11y-contrast="high"] .featured .news-meta em {
+html[data-a11y-contrast="high"] :is(.header, .site-nav) {
+  border-bottom: 4px solid #000;
+  background: #fff;
+  color: #000;
+}
+
+html[data-a11y-contrast="high"] :is(.language-switch, .nav-menu) {
+  border: 1px solid #000;
+  background: #fff;
+  color: #000;
+}
+
+html[data-a11y-contrast="high"] :is(
+  .news-card,
+  .local-news-card,
+  .registration-option,
+  .registration-facts div,
+  .notice,
+  .calendar-frame,
+  .calendar-bar,
+  .accessibility-dialog,
+  .accessibility-dialog fieldset,
+  .accessibility-close,
+  .accessibility-actions button,
+  .latest-card,
+  .news-archive-cta,
+  .news-preview-card,
+  .teacher-card,
+  .teacher-profile,
+  .contact-details div,
+  .map-card,
+  .map-label,
+  .source-section,
+  .source-embed,
+  .article-image,
+  .winter-celebration-card,
+  .learning-options p,
+  .archive-item,
+  .school-year-announcement
+) {
+  border-color: #000;
+  background: #fff;
+  color: #000;
+}
+
+html[data-a11y-contrast="high"] :is(
+  .teachers,
+  .registration,
+  .alert,
+  .news-card:nth-child(2),
+  .news-card:nth-child(3),
+  .news-card.featured
+) {
+  background: #fff;
+  color: #000;
+}
+
+html[data-a11y-contrast="high"] :is(.numbers, .contact, footer, .school-registration) {
+  background: #000;
   color: #fff;
 }
 
-html[data-a11y-contrast="high"] .notice,
-html[data-a11y-contrast="high"] .article-image figcaption,
-html[data-a11y-contrast="high"] .local-news-card>p:not(.news-meta),
-html[data-a11y-contrast="high"] .local-news-card>div>p:not(.news-meta),
-html[data-a11y-contrast="high"] .news-card p,
-html[data-a11y-contrast="high"] .teacher-card span,
-html[data-a11y-contrast="high"] .archive-source {
-  color: #303030;
+html[data-a11y-contrast="high"] .news-card.featured {
+  border-color: #fff;
 }
 
-html[data-a11y-contrast="high"] .site-nav .main-nav a.active,
-html[data-a11y-contrast="high"] nav a.active,
-html[data-a11y-contrast="high"] [aria-current="page"] {
+html[data-a11y-contrast="high"] :is(
+  .news-card.featured,
+  .numbers,
+  .contact,
+  footer,
+  .school-registration
+) a:not(.btn):not(.registration-button):not(.archive-button):not(.wishlist-button) {
+  color: #fff;
+  text-decoration: underline;
+}
+
+html[data-a11y-contrast="high"] :is(
+  .news-card.featured,
+  .numbers,
+  .contact,
+  footer,
+  .school-registration
+) :is(p, small, span, li, label, .eyebrow, .contact-card span, .contact>div>p:not(.eyebrow)) {
+  color: #fff;
+}
+
+html[data-a11y-contrast="high"] :is(
+  .eyebrow:not(.light),
+  .registration-facts span,
+  .news-meta em,
+  .news-meta b,
+  .archive-item time,
+  .news-preview-card span,
+  .article .eyebrow,
+  .registration-copy h2 i
+) {
+  color: #761500;
+}
+
+html[data-a11y-contrast="high"] :is(
+  .school-registration .eyebrow,
+  .news-card.featured .news-meta em,
+  .news-card.featured .news-meta b
+) {
+  color: #fff;
+}
+
+html[data-a11y-contrast="high"] :is(.eyebrow.light, .hero, .hero-copy, .hero-badge) {
+  color: #fff;
+}
+
+html[data-a11y-contrast="high"] .hero h1 i,
+html[data-a11y-contrast="high"] .hero-copy>p:not(.eyebrow),
+html[data-a11y-contrast="high"] .hero .text-link.light {
+  color: #fff;
+}
+
+html[data-a11y-contrast="high"] .hero-badge {
+  border: 1px solid #fff;
+  background: #000;
+}
+
+html[data-a11y-contrast="high"] .hero-copy {
+  width: fit-content;
+  max-width: 100%;
+  padding: 22px;
+  border: 3px solid #ffd400;
+  border-radius: 14px;
+  background: #000;
+  box-shadow: 0 0 0 3px #fff;
+}
+
+html[data-a11y-contrast="high"] .hero-copy :is(.eyebrow, h1, p, a) {
+  color: #fff;
+}
+
+html[data-a11y-contrast="high"] .hero-copy .btn-light {
+  border: 2px solid #ffd400;
+  background: #ffd400;
+  color: #000;
+}
+
+html[data-a11y-contrast="high"] .gallery-item span,
+html[data-a11y-contrast="high"] .gallery-item b {
+  position: absolute;
+  bottom: 12px;
+  display: block;
+  border: 2px solid #fff;
+  border-radius: 6px;
+  background: #000;
+  color: #fff;
+  opacity: 1;
+}
+
+html[data-a11y-contrast="high"] .gallery-item span {
+  right: 56px;
+  left: 12px;
+  width: fit-content;
+  max-width: calc(100% - 72px);
+  padding: 7px 9px;
+  text-align: left;
+}
+
+html[data-a11y-contrast="high"] .gallery-item b {
+  right: 12px;
+  display: grid;
+  width: 36px;
+  height: 36px;
+  place-items: center;
+}
+
+html[data-a11y-contrast="high"] .teacher-team-photo figcaption {
+  border: 2px solid #fff;
+  background: #000;
+  color: #fff;
+}
+
+html[data-a11y-contrast="high"] .hero-badge span,
+html[data-a11y-contrast="high"] .contact>div>p:not(.eyebrow),
+html[data-a11y-contrast="high"] .school-registration-copy>p:not(.eyebrow):not(.payment-note),
+html[data-a11y-contrast="high"] footer a,
+html[data-a11y-contrast="high"] .footer-inner a {
+  color: #fff;
+}
+
+html[data-a11y-contrast="high"] .alert-icon,
+html[data-a11y-contrast="high"] .teacher-initial {
+  border: 1px solid #000;
+  background: #000;
+  color: #fff;
+}
+
+html[data-a11y-contrast="high"] :is(.teacher-card span, .notice, .article-image figcaption, .archive-source, .calendar-bar) {
+  color: #000;
+}
+
+html[data-a11y-contrast="high"] .calendar-bar i {
+  border: 1px solid #000;
+  background: #000;
+}
+
+html[data-a11y-contrast="high"] .map-label a,
+html[data-a11y-contrast="high"] .article a:not(.btn):not(.registration-button):not(.archive-button):not(.wishlist-button):not(.light):not(.news-card):not(.contact-link),
+html[data-a11y-contrast="high"] .local-news-card a,
+html[data-a11y-contrast="high"] .archive-read-more,
+html[data-a11y-contrast="high"] .contact-link,
+html[data-a11y-contrast="high"] .back {
+  color: #003b70;
+  text-decoration: underline;
+  text-decoration-thickness: .1em;
+  text-underline-offset: .16em;
+}
+
+html[data-a11y-contrast="high"] .contact a.contact-link {
+  color: #fff;
+}
+
+html[data-a11y-contrast="high"] :is(.donation-list li, .school-year-announcement) {
+  border: 1px solid #000;
+}
+
+html[data-a11y-contrast="high"] :is(
+  button,
+  input,
+  select,
+  textarea,
+  summary,
+  .a11y-launcher,
+  .language-switch button,
+  .language-toggle button,
+  .checkin-language button
+) {
+  border-color: #000;
+  background-color: #fff;
+  color: #000;
+}
+
+html[data-a11y-contrast="high"] :is(
+  .language-switch button.active,
+  .language-toggle button.active,
+  .checkin-language button.active,
+  .accessibility-actions .accessibility-done,
+  .btn-dark,
+  .portal-btn,
+  .chat-launcher,
+  .registration-button,
+  .archive-button,
+  .wishlist-button
+) {
+  border: 2px solid #000;
+  background: #000;
+  color: #fff;
+}
+
+html[data-a11y-contrast="high"] .accessibility-dialog input[type="checkbox"] {
+  accent-color: #000;
+}
+
+html[data-a11y-contrast="high"] .accessibility-dialog .accessibility-motion-note,
+html[data-a11y-contrast="high"] .accessibility-dialog .accessibility-status {
+  color: #000;
+}
+
+html[data-a11y-contrast="high"] :is(
+  .site-nav .main-nav a.active,
+  nav a.active,
+  [aria-current="page"]
+) {
   border-bottom: 3px solid currentColor;
   font-weight: 800;
   text-decoration: underline;
@@ -248,33 +498,32 @@ html[data-a11y-contrast="high"] [aria-current="page"] {
 }
 
 html[data-a11y-contrast="high"] :is(
-  .news-card,
-  .local-news-card,
-  .registration-option,
-  .notice,
-  .calendar-frame,
-  .accessibility-dialog,
-  .accessibility-dialog fieldset
-) {
-  border-color: #303030;
-}
-
-html[data-a11y-contrast="high"] :is(
-  .article a:not(.btn):not(.registration-button):not(.archive-button),
-  .local-news-card a,
-  .archive-read-more,
+  .text-link,
+  .news-card a,
+  .latest-card a,
+  .news-archive-cta a,
+  .footer-inner a,
+  .map-label a,
+  .article a,
+  .source-section a,
   .contact-link,
   .back,
-  .map-label a
+  .archive-read-more
 ) {
   text-decoration: underline;
-  text-decoration-thickness: .1em;
   text-underline-offset: .16em;
 }
 
 html[data-a11y-contrast="high"] :where(a, button, input, select, summary, textarea, [tabindex]):focus-visible {
-  outline-color: #000;
-  box-shadow: 0 0 0 5px #fff;
+  outline: 3px solid #000;
+  outline-offset: 3px;
+  box-shadow: 0 0 0 6px #ffd400;
+}
+
+@media (max-width: 500px) {
+  html[data-a11y-contrast="high"] .hero-copy {
+    padding: 16px;
+  }
 }
 
 @media (max-width: 480px) {

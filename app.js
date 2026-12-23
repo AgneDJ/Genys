@@ -105,10 +105,26 @@ const englishData = {
     },
   ],
   gallery: [
-    { title: "Together for a new year", position: "50% 50%" },
-    { title: "Ideas in motion", position: "22% 48%" },
-    { title: "Between classes", position: "76% 55%" },
-    { title: "Our school community", position: "50% 24%" },
+    {
+      title: "Together for a new year",
+      image: "pages/apie-mus/vaikai.jpg",
+      position: "50% 50%",
+    },
+    {
+      title: "School community",
+      image: "assets/google-site/b4fdb7ffaf7d46ab.png",
+      position: "22% 48%",
+    },
+    {
+      title: "Our teaching team",
+      image: "pages/Mokytojai/mokytojos.png",
+      position: "76% 55%",
+    },
+    {
+      title: "Saturday classes",
+      image: "assets/google-site/f603adf41b133926.png",
+      position: "50% 24%",
+    },
   ],
 };
 let database = localData;
