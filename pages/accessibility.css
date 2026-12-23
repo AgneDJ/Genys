@@ -36,18 +36,34 @@ nav a.active {
 
 .a11y-tools {
   display: flex;
-  width: min(1160px, calc(100% - 32px));
-  justify-content: flex-end;
-  margin: 8px auto 0;
+  flex: 0 0 auto;
+  align-items: center;
+  width: auto;
+  margin: 0;
+}
+
+.header-controls {
+  display: flex;
+  flex: 0 0 auto;
+  flex-wrap: nowrap;
+  align-items: center;
+  gap: 8px;
+  margin-left: 0;
+}
+
+.header-controls .language-switch {
+  margin-left: 0;
 }
 
 .a11y-launcher {
   position: static;
   display: inline-flex;
-  min-height: 48px;
+  width: 44px;
+  min-height: 44px;
   align-items: center;
-  gap: 9px;
-  padding: 10px 16px;
+  justify-content: center;
+  gap: 0;
+  padding: 10px;
   border: 2px solid #10213d;
   border-radius: 999px;
   background: #fff;
@@ -55,6 +71,16 @@ nav a.active {
   box-shadow: 0 5px 18px #10213d35;
   font: 700 .88rem/1.2 system-ui, sans-serif;
   cursor: pointer;
+}
+
+.a11y-launcher [data-a11y-launcher-label] {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  clip-path: inset(50%);
+  white-space: nowrap;
 }
 
 .a11y-person-icon {
@@ -523,6 +549,12 @@ html[data-a11y-contrast="high"] :where(a, button, input, select, summary, textar
 @media (max-width: 500px) {
   html[data-a11y-contrast="high"] .hero-copy {
     padding: 16px;
+  }
+}
+
+@media (max-width: 850px) {
+  .header-controls {
+    margin-left: auto;
   }
 }
 

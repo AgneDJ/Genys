@@ -36,7 +36,14 @@
         <path d="M3 9h18M12 7v7m0 0-5 7m5-7 5 7" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="2"></path>
       </svg><span data-a11y-launcher-label></span>
     </button>`;
-  if (skipLink) skipLink.after(tools);
+  const header = document.querySelector(".header, .site-nav");
+  const languageSwitch = header?.querySelector(".language-switch");
+  if (languageSwitch) {
+    const controls = document.createElement("div");
+    controls.className = "header-controls";
+    languageSwitch.replaceWith(controls);
+    controls.append(languageSwitch, tools);
+  } else if (skipLink) skipLink.after(tools);
   else document.body.prepend(tools);
 
   document.body.insertAdjacentHTML(
@@ -109,6 +116,8 @@
     if (skipLink) {
       skipLink.textContent = language === "en" ? skipLink.dataset.en : skipLink.dataset.lt;
     }
+    launcher.setAttribute("aria-label", copy.launcher);
+    launcher.setAttribute("title", copy.launcher);
     launcher.querySelector("[data-a11y-launcher-label]").textContent = copy.launcher;
     text("#accessibility-title").textContent = copy.title;
     text("#accessibility-description").textContent = copy.description;
