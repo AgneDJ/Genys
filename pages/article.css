@@ -34,6 +34,9 @@
 .news-poster-card a.news-poster-link{margin-top:8px}
 .news-poster-card .news-poster-link+a{margin-top:0}
 @media(max-width:550px){.news-poster-card.featured-local-news{grid-template-columns:1fr}}
+.winter-news .winter-photo-gallery{grid-template-columns:minmax(0,4fr) minmax(0,3fr)}
+.winter-news .winter-photo-gallery img{height:auto;aspect-ratio:auto;object-fit:contain}
+@media(max-width:600px){.winter-news .winter-photo-gallery{grid-template-columns:1fr}}
 #ziemos-svente{scroll-margin-top:130px}
 .facebook-gallery-card{grid-column:1/-1;min-width:0;padding:24px 0 0}
 .facebook-gallery-card>:not(iframe){margin-inline:24px}
