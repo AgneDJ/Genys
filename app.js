@@ -129,6 +129,10 @@ const englishData = {
 };
 let database = localData;
 let cmsContent = null;
+let galleryManifest = [];
+let galleryItems = [];
+let activeGalleryIndex = -1;
+let galleryLoadToken = 0;
 function currentData(lang) {
   const fallback = lang === "en" ? englishData : database;
   const schoolNews = window.SiteContent?.schoolNews(
@@ -137,15 +141,24 @@ function currentData(lang) {
   const facebookNews = Array.isArray(database.facebookNews) ? database.facebookNews : [];
   const news = (window.SiteContent?.sortNews([...facebookNews, ...schoolNews]) ?? schoolNews)
     .map((item) => (lang === "en" && item.en ? { ...item, ...item.en } : item));
-  if (!cmsContent) return { news, gallery: fallback.gallery };
-  const gallery = cmsContent.photos
-    .map((photo) => ({
-      title: SiteContent.text(photo, "alt", lang),
-      image: SiteContent.imageURL(photo.url),
-      position: "50% 50%",
-    }))
-    .filter((photo) => photo.image);
-  return { news, gallery };
+  const gallery = cmsContent
+    ? cmsContent.photos
+      .map((photo) => ({
+        title: lang === "en" ? (photo.alt_en || "School photo") : (photo.alt_lt || photo.alt || "Mokyklos nuotrauka"),
+        title_lt: photo.alt_lt || photo.alt || "Mokyklos nuotrauka",
+        title_en: photo.alt_en || "School photo",
+        image: SiteContent.imageURL(photo.url),
+        position: "50% 50%",
+      }))
+      .filter((photo) => photo.image)
+    : fallback.gallery.map((photo) => ({
+      ...photo,
+      title_lt: photo.title_lt || photo.title,
+      title_en: photo.title_en || photo.title,
+      title: lang === "en" ? (photo.title_en || photo.title) : photo.title,
+    }));
+  const allGallery = SiteContent?.collectGalleryPhotos(galleryManifest, database, cmsContent) || [];
+  return { news, gallery, allGallery };
 }
 
 function render(data) {
@@ -232,6 +245,8 @@ function render(data) {
       }),
     );
   const gallery = document.querySelector("#gallery-grid");
+  const activeImage = activeGalleryIndex >= 0 ? galleryItems[activeGalleryIndex]?.image : null;
+  galleryItems = data.allGallery;
   gallery.replaceChildren(
     ...data.gallery.map((g, i) => {
       const button = node("button", undefined, "gallery-item item-" + (i + 1));
@@ -244,28 +259,64 @@ function render(data) {
         "--pos",
         /^\d{1,3}% \d{1,3}%$/.test(g.position) ? g.position : "50% 50%",
       );
-      const src = g.image || "assets/sf-genys-community.png";
+      const src = g.image;
       const indicator = node("b", "↗");
       indicator.setAttribute("aria-hidden", "true");
       button.append(image(src, ""), node("span", g.title), indicator);
-      button.addEventListener("click", () => openGallery(g.title, src));
+      const source = SiteContent.imageURL(src);
+      const galleryIndex = galleryItems.findIndex((photo) => photo.image === source);
+      button.disabled = galleryIndex < 0;
+      button.addEventListener("click", () => openGallery(galleryIndex));
       return button;
     }),
   );
+  const thumbnails = document.querySelector("#gallery-thumbnails");
+  thumbnails.setAttribute("aria-label", en ? "Gallery photos" : "Galerijos nuotraukos");
+  thumbnails.replaceChildren(
+    ...galleryItems.map((photo, index) => {
+      const title = localizedGalleryTitle(photo);
+      const button = node("button", undefined, "gallery-thumbnail");
+      button.type = "button";
+      button.setAttribute("aria-pressed", String(index === activeGalleryIndex));
+      button.setAttribute(
+        "aria-label",
+        en ? `View photo ${index + 1} of ${galleryItems.length}: ${title}` : `Peržiūrėti nuotrauką ${index + 1} iš ${galleryItems.length}: ${title}`,
+      );
+      const thumbnail = image(photo.image, "");
+      thumbnail.decoding = "async";
+      button.append(thumbnail, node("span", title));
+      button.addEventListener("click", () => selectGalleryPhoto(index));
+      return button;
+    }),
+  );
+  if (!galleryItems.length) {
+    thumbnails.append(node("p", en ? "No photos are available." : "Nuotraukų nėra."));
+  }
   document.querySelectorAll(".gallery-open").forEach((button) => {
-    button.disabled = !data.gallery.length;
+    button.disabled = !galleryItems.length;
     button.onclick = () => {
-      const first = data.gallery[0];
-      if (first) openGallery(first.title, first.image);
+      if (galleryItems.length) openGallery();
     };
   });
+  if (galleryModal.open) {
+    if (activeImage) {
+      const updatedIndex = galleryItems.findIndex((photo) => photo.image === activeImage);
+      if (updatedIndex >= 0) activeGalleryIndex = updatedIndex;
+    }
+    updateGalleryModal();
+  }
 }
 
 async function loadDatabase() {
   if (window.SiteContent) {
-    const [data, content] = await Promise.all([SiteContent.loadSiteData(), SiteContent.load()]);
+    const [data, content, photos] = await Promise.all([
+      SiteContent.loadSiteData(),
+      SiteContent.load(),
+      SiteContent.loadGalleryManifest(),
+    ]);
     if (Array.isArray(data?.news) && Array.isArray(data?.gallery)) database = data;
     cmsContent = content;
+    galleryManifest = photos;
   }
   render(currentData(document.documentElement.lang));
   document.dispatchEvent(new CustomEvent("sf-genys-content-ready"));
@@ -288,19 +339,110 @@ async function loadTeachers() {
     target.innerHTML = "<p>Nepavyko įkelti mokytojų sąrašo.</p>";
   }
 }
-function openGallery(title, image) {
-  const modal = document.querySelector("#gallery-modal");
-  modal.querySelector("p").textContent = title;
-  modal.querySelector("img").src = image || "assets/sf-genys-community.png";
-  modal.querySelector("img").alt = "";
-  modal.showModal();
+function localizedGalleryTitle(photo) {
+  const en = document.documentElement.lang === "en";
+  return photo?.[en ? "title_en" : "title_lt"] || (en ? "School photo" : "Mokyklos nuotrauka");
 }
-document
-  .querySelector(".close-modal")
-  .addEventListener("click", () =>
-    document.querySelector("#gallery-modal").close(),
-  );
-document.querySelector("#gallery-modal").addEventListener("click", (e) => {
+function updateGalleryModal() {
+  const modal = document.querySelector("#gallery-modal");
+  const photo = galleryItems[activeGalleryIndex];
+  const en = document.documentElement.lang === "en";
+  const close = modal.querySelector(".close-modal");
+  const previous = modal.querySelector(".gallery-previous");
+  const next = modal.querySelector(".gallery-next");
+  const status = modal.querySelector(".gallery-modal-status");
+  const image = modal.querySelector(".gallery-viewer > img");
+  const emptyState = modal.querySelector(".gallery-empty-state");
+  modal.querySelector("#gallery-modal-title").textContent = en ? "Photo gallery" : "Nuotraukų galerija";
+  modal.querySelector(".gallery-thumbnail-grid").setAttribute("aria-label", en ? "Gallery photos" : "Galerijos nuotraukos");
+  modal.querySelector(".gallery-viewer").setAttribute("aria-label", en ? "Selected photo" : "Pasirinkta nuotrauka");
+  emptyState.textContent = en ? "Select a photo to view it." : "Pasirinkite nuotrauką, kad ją peržiūrėtumėte.";
+  close.setAttribute("aria-label", en ? "Close gallery" : "Uždaryti galeriją");
+  previous.setAttribute("aria-label", en ? "Previous photo" : "Ankstesnė nuotrauka");
+  next.setAttribute("aria-label", en ? "Next photo" : "Kita nuotrauka");
+  previous.disabled = !photo || activeGalleryIndex === 0;
+  next.disabled = !photo || activeGalleryIndex === galleryItems.length - 1;
+  for (const [index, thumbnail] of [...modal.querySelectorAll(".gallery-thumbnail")].entries()) {
+    const selected = index === activeGalleryIndex;
+    thumbnail.setAttribute("aria-pressed", String(selected));
+    thumbnail.classList.toggle("selected", selected);
+  }
+  if (!photo) {
+    modal.querySelector("#gallery-modal-caption").textContent = "";
+    image.hidden = true;
+    emptyState.hidden = false;
+    status.textContent = en
+      ? `${galleryItems.length} photos. Select a thumbnail to view a photo.`
+      : `${galleryItems.length} nuotraukų. Pasirinkite miniatiūrą, kad peržiūrėtumėte nuotrauką.`;
+    galleryLoadToken++;
+    return;
+  }
+  emptyState.hidden = true;
+  modal.querySelector("#gallery-modal-caption").textContent = localizedGalleryTitle(photo);
+  image.alt = localizedGalleryTitle(photo);
+  image.hidden = true;
+  image.loading = "eager";
+  image.decoding = "async";
+  const loadToken = ++galleryLoadToken;
+  status.textContent = en ? "Loading photo…" : "Įkeliama nuotrauka…";
+  image.onload = () => {
+    if (loadToken !== galleryLoadToken) return;
+    image.hidden = false;
+    status.textContent = en
+      ? `Photo ${activeGalleryIndex + 1} of ${galleryItems.length}`
+      : `Nuotrauka ${activeGalleryIndex + 1} iš ${galleryItems.length}`;
+  };
+  image.onerror = () => {
+    if (loadToken !== galleryLoadToken) return;
+    status.textContent = en ? "This photo could not be loaded." : "Nuotraukos nepavyko įkelti.";
+  };
+  image.src = photo.image;
+  if (image.complete && image.naturalWidth) image.onload();
+  modal.querySelectorAll(".gallery-thumbnail").item(activeGalleryIndex)?.scrollIntoView({ block: "nearest", inline: "nearest" });
+}
+function openGallery(index = -1) {
+  activeGalleryIndex = Number.isInteger(index) && index >= 0 && index < galleryItems.length ? index : -1;
+  const modal = document.querySelector("#gallery-modal");
+  const thumbnails = document.querySelector("#gallery-thumbnails");
+  const resetScroll = () => {
+    for (const element of [modal, modal.querySelector(".gallery-modal-layout"), thumbnails]) {
+      element.scrollTop = 0;
+      element.scrollLeft = 0;
+    }
+  };
+  resetScroll();
+  updateGalleryModal();
+  modal.showModal();
+  requestAnimationFrame(() => {
+    if (modal.open) resetScroll();
+  });
+}
+function selectGalleryPhoto(index) {
+  if (index < 0 || index >= galleryItems.length) return;
+  activeGalleryIndex = index;
+  updateGalleryModal();
+}
+function moveGallery(direction) {
+  if (activeGalleryIndex < 0) return;
+  const index = activeGalleryIndex + direction;
+  if (index < 0 || index >= galleryItems.length) return;
+  activeGalleryIndex = index;
+  updateGalleryModal();
+}
+const galleryModal = document.querySelector("#gallery-modal");
+document.querySelector(".close-modal").addEventListener("click", () => galleryModal.close());
+galleryModal.querySelector(".gallery-previous").addEventListener("click", () => moveGallery(-1));
+galleryModal.querySelector(".gallery-next").addEventListener("click", () => moveGallery(1));
+galleryModal.addEventListener("keydown", (event) => {
+  if (event.key === "ArrowLeft") {
+    event.preventDefault();
+    moveGallery(-1);
+  } else if (event.key === "ArrowRight") {
+    event.preventDefault();
+    moveGallery(1);
+  }
+});
+galleryModal.addEventListener("click", (e) => {
   if (e.target.id === "gallery-modal") e.currentTarget.close();
 });
 const menuButton = document.querySelector(".menu-btn");

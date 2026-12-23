@@ -14,7 +14,7 @@
       href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@600;700&display=swap"
       rel="stylesheet"
     />
-    <link rel="stylesheet" href="styles.css?v=a11y-20261223-7" />
+    <link rel="stylesheet" href="styles.css?v=gallery-20261223-2" />
     <link rel="stylesheet" href="pages/accessibility.css?v=a11y-20261223-2" />
   </head>
   <body>
@@ -243,13 +243,30 @@
         </div>
       </div>
     </footer>
-    <dialog id="gallery-modal" aria-labelledby="gallery-modal-caption">
-      <button class="close-modal" type="button" aria-label="Uždaryti">×</button
-      ><img alt="" />
-      <p id="gallery-modal-caption"></p>
+    <dialog id="gallery-modal" aria-labelledby="gallery-modal-title" aria-describedby="gallery-modal-status">
+      <header class="gallery-modal-header">
+        <h2 id="gallery-modal-title">Nuotraukų galerija</h2>
+        <button class="close-modal" type="button" aria-label="Uždaryti galeriją">×</button>
+      </header>
+      <div class="gallery-modal-layout">
+        <div id="gallery-thumbnails" class="gallery-thumbnail-grid" role="group" aria-label="Galerijos nuotraukos"></div>
+        <section class="gallery-viewer" aria-label="Pasirinkta nuotrauka">
+          <p class="gallery-empty-state">Pasirinkite nuotrauką, kad ją peržiūrėtumėte.</p>
+          <img alt="" hidden />
+          <div class="gallery-modal-footer">
+            <p id="gallery-modal-caption"></p>
+            <p id="gallery-modal-status" class="gallery-modal-status" aria-live="polite"></p>
+            <div class="gallery-modal-controls">
+              <button class="gallery-previous" type="button" aria-label="Ankstesnė nuotrauka">←</button>
+              <button class="gallery-next" type="button" aria-label="Kita nuotrauka">→</button>
+            </div>
+          </div>
+          </section>
+        </div>
+      </div>
     </dialog>
-    <script src="data/content-client.js" defer></script>
-    <script src="app.js?v=a11y-20261223-2" defer></script>
+    <script src="data/content-client.js?v=gallery-20261223-1" defer></script>
+    <script src="app.js?v=gallery-20261223-3" defer></script>
     <script src="pages/accessibility.js?v=a11y-20261223-2" defer></script>
   <script src="data/content-sections.js" defer></script></body>
 </html>
